@@ -40,14 +40,23 @@ private const val PARAM_COOKIE = "cookie"
 private const val PARAM_CATEGORY = "category"
 private const val PARAM_TAGS = "tags"
 private const val PARAM_SKIP_CHECKING = "skip_checking"
-private const val PARAM_PAUSED = "paused"
-private const val PARAM_ROOT_FOLDER = "root_folder"
+private const val PARAM_SEED_MODE = "seedMode"
+private const val PARAM_STOPPED = "stopped"
+private const val PARAM_CONTENT_LAYOUT = "contentLayout"
+private const val PARAM_STOP_CONDITION = "stopCondition"
+private const val PARAM_DOWNLOAD_PATH = "downloadPath"
+private const val PARAM_USE_DOWNLOAD_PATH = "useDownloadPath"
 private const val PARAM_RENAME = "rename"
 private const val PARAM_UP_LIMIT = "upLimit"
 private const val PARAM_DL_LIMIT = "dlLimit"
 private const val PARAM_RATIO_LIMIT = "ratioLimit"
 private const val PARAM_SEEDING_TIME_LIMIT = "seedingTimeLimit"
-private const val PARAM_AUTO_TTM = "autoTTM"
+private const val PARAM_INACTIVE_SEEDING_TIME_LIMIT = "inactiveSeedingTimeLimit"
+private const val PARAM_SHARE_LIMIT_ACTION = "shareLimitAction"
+private const val PARAM_SHARE_LIMITS_MODE = "shareLimitsMode"
+private const val PARAM_AUTO_TMM = "autoTMM"
+private const val PARAM_ADD_TO_TOP_OF_QUEUE = "addToTopOfQueue"
+private const val PARAM_FORCED = "forced"
 private const val PARAM_SEQUENTIAL_DOWNLOAD = "sequentialDownload"
 private const val PARAM_FIRST_LAST_PIECE = "firstLastPiecePrio"
 
@@ -55,13 +64,20 @@ internal val json = Json {
     isLenient = true
     ignoreUnknownKeys = true
     encodeDefaults = true
+    // Some fields are null when there is no value, for example the country of a peer
+    coerceInputValues = true
     useAlternativeNames = false
 }
 
 /**
  * qBittorrent Web API wrapper.
  *
- * https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)
+ * https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)
+ *
+ * Supports qBittorrent 5.0 to 5.3. Use [withApiKey] to authenticate with an API key.
+ *
+ * qBittorrent bans an address after a few failed logins. When it refuses the username and password,
+ * requests are sent without logging in again until [login] is called.
  *
  * @param baseUrl The base URL of qBittorrent, ex. http://localhost:8080
  * @param username The qBittorrent username, default: admin
@@ -70,14 +86,20 @@ internal val json = Json {
  * @param httpClient Custom HTTPClient, useful when a default client engine is not used
  * @param dispatcher Coroutine dispatcher for flow API processing, defaults to [Dispatchers.Default].
  */
-class QBittorrentClient(
-    baseUrl: String,
-    username: String = "admin",
-    password: String = "adminadmin",
-    syncInterval: Duration = 5.seconds,
-    httpClient: HttpClient = HttpClient(),
-    private val dispatcher: CoroutineDispatcher = Default,
-) {
+class QBittorrentClient private constructor(
+    private val config: Config,
+    httpClient: HttpClient,
+    private val dispatcher: CoroutineDispatcher,
+) : AutoCloseable {
+    constructor(
+        baseUrl: String,
+        username: String = "admin",
+        password: String = "adminadmin",
+        syncInterval: Duration = 5.seconds,
+        httpClient: HttpClient = HttpClient(),
+        dispatcher: CoroutineDispatcher = Default,
+    ) : this(Config(baseUrl, username, password, apiKey = null, syncInterval), httpClient, dispatcher)
+
     companion object {
         const val RATIO_LIMIT_NONE = -1
         const val RATIO_LIMIT_GLOBAL = -2
@@ -85,36 +107,51 @@ class QBittorrentClient(
         const val SEEDING_LIMIT_GLOBAL = -2
 
         private val allList = listOf("all")
+
+        /**
+         * Create a client which authenticates with an API key instead of a username and password.
+         * Requires qBittorrent 5.2 or later.
+         *
+         * @param apiKey The key from the Web UI settings of qBittorrent.
+         * @see QBittorrentClient for the other parameters.
+         */
+        fun withApiKey(
+            baseUrl: String,
+            apiKey: String,
+            syncInterval: Duration = 5.seconds,
+            httpClient: HttpClient = HttpClient(),
+            dispatcher: CoroutineDispatcher = Default,
+        ): QBittorrentClient = QBittorrentClient(
+            Config(baseUrl, username = "", password = "", apiKey, syncInterval),
+            httpClient,
+            dispatcher,
+        )
     }
 
     internal class Config(
-        val baseUrl: String,
+        baseUrl: String,
         val username: String,
         val password: String,
+        val apiKey: String?,
         val syncInterval: Duration,
-    )
+    ) {
+        @Suppress("HttpUrlsUsage")
+        val baseUrl: String = (if (baseUrl.startsWith("http", true)) baseUrl else "http://$baseUrl").trimEnd('/')
+    }
 
-    @Suppress("HttpUrlsUsage")
-    private val config = Config(
-        if (baseUrl.startsWith("http", true)) baseUrl else "http://$baseUrl",
-        username,
-        password,
-        syncInterval,
-    )
+    private val authHandler = AuthHandler(config)
 
     internal val http: HttpClient = httpClient.config {
         install(ErrorTransformer)
-        install(AuthHandler) {
-            config = this@QBittorrentClient.config
-        }
         install(ContentNegotiation) {
             json(json)
         }
         install(HttpCookies) {
             storage = RawCookiesStorage(AcceptAllCookiesStorage())
         }
-    }
-    private val syncScope = CoroutineScope(SupervisorJob() + dispatcher + http.coroutineContext)
+    }.also(authHandler::install)
+    private val syncJob = SupervisorJob(http.coroutineContext[Job])
+    private val syncScope = CoroutineScope(http.coroutineContext + dispatcher + syncJob)
     private val mainDataSync = MainDataSync(http, config, syncScope)
     private val peerDataSyncMapAtomic = AtomicReference(emptyMap<String, TorrentPeersSync>())
     private var peerDataSyncMap: Map<String, TorrentPeersSync>
@@ -129,38 +166,56 @@ class QBittorrentClient(
 
     private fun createPeersSync(hash: String): TorrentPeersSync {
         return TorrentPeersSync(hash.lowercase(), http, config, syncScope).also { peersSync ->
-            peerDataSyncMap = peerDataSyncMap + (hash to peersSync)
+            peerDataSyncMap = peerDataSyncMap + (hash.lowercase() to peersSync)
         }
     }
 
     private fun removePeersSync(hash: String) {
-        peerDataSyncMap[hash]?.close()
-        peerDataSyncMap = peerDataSyncMap - hash
+        getPeersSync(hash)?.close()
+        peerDataSyncMap = peerDataSyncMap - hash.lowercase()
     }
 
     /**
      * Create a session with the username and password provided
-     * in the constructor.
+     * in the constructor, or check the API key.
      *
      * NOTE: Calling [login] is not required as authentication is
-     * managed internally.
+     * managed internally. It's the way to try again after the server
+     * refused the username and password.
+     *
+     * @throws QBittorrentException If the login failed. For a wrong username or password the status of its
+     * response is 200 (qBittorrent 5.0 and 5.1) or 401 (5.2 and later), and 403 if the address is banned.
+     * For a wrong API key it's 401 or 403.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun login() {
-        http.plugin(AuthHandler).run {
-            if (!tryAuth(http)) {
-                val response = lastAuthResponseState.filterNotNull().first()
-                throw QBittorrentException(response, response.bodyAsText())
-            }
+        if (config.apiKey != null) {
+            getApiVersion()
+            return
         }
+        val failure = decodeOrThrow { authHandler.logIn(http, force = true) } ?: return
+        throw QBittorrentException(failure, failure.bodyAsText())
     }
 
     /**
-     * End the current session.
+     * End the current session. The next request creates a new one.
+     * Does nothing when an API key is used.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun logout() {
-        http.get("${config.baseUrl}/api/v2/auth/logout").orThrow()
+        authHandler.logOut(http)
+    }
+
+    /**
+     * Release everything this client holds. It can't be used afterwards, and flows which are still
+     * collected stop to emit.
+     *
+     * The engine is closed as well when it was created by the HttpClient of the constructor. To keep one
+     * for other clients, create it separately and use `HttpClient(engine)`.
+     */
+    override fun close() {
+        syncJob.cancel()
+        http.close()
     }
 
     /**
@@ -172,7 +227,14 @@ class QBittorrentClient(
         get() = mainDataSync.isSyncing()
 
     /**
-     * Emits the next [MainData] every [syncInterval] while subscribed.
+     * Get the [MainData] with everything the server has at the moment.
+     */
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun getMainData(): MainData = mainDataSync.fetchAll()
+
+    /**
+     * Emits the next [MainData] every [syncInterval] while subscribed. When there was a subscriber
+     * before, the first one is the last that was received then. Use [getMainData] to get it once.
      *
      * NOTE: The underlying logic and network requests will be started
      * only once, no matter how many times you invoke [observeMainData].
@@ -233,11 +295,14 @@ class QBittorrentClient(
      * Only one [AddTorrentBody.urls] or [AddTorrentBody.torrents] entry is
      * required for the request to succeed.
      *
+     * A torrent which qBittorrent refuses, for example because it already exists,
+     * isn't an exception. Check the [AddTorrentResult.status].
+     *
      * @param configure A function to configure the request body with [AddTorrentBody].
      * @see AddTorrentBody for all available options.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun addTorrent(configure: AddTorrentBody.() -> Unit) {
+    suspend fun addTorrent(configure: AddTorrentBody.() -> Unit): AddTorrentResult {
         val body = AddTorrentBody().apply(configure)
 
         val torrentFiles = withContext(dispatcher) {
@@ -249,7 +314,7 @@ class QBittorrentClient(
                 resolvedPath.toString() to fileBytes
             }
         }
-        http.submitFormWithBinaryData(
+        val response = http.submitFormWithBinaryData(
             "${config.baseUrl}/api/v2/torrents/add",
             formData {
                 fun appendUnlessNull(param: String, value: Any?) {
@@ -257,7 +322,7 @@ class QBittorrentClient(
                 }
                 appendUnlessNull(
                     PARAM_URLS,
-                    body.urls.joinToString("|")
+                    body.urls.joinToString("\n")
                         .takeUnless(String::isBlank)
                 )
                 appendUnlessNull(PARAM_SAVE_PATH, body.savepath)
@@ -269,14 +334,24 @@ class QBittorrentClient(
                         .takeUnless(String::isBlank)
                 )
                 appendUnlessNull(PARAM_SKIP_CHECKING, body.skipChecking)
-                appendUnlessNull(PARAM_PAUSED, body.paused)
-                appendUnlessNull(PARAM_ROOT_FOLDER, body.rootFolder)
+                // The name since 5.3
+                appendUnlessNull(PARAM_SEED_MODE, body.skipChecking)
+                appendUnlessNull(PARAM_STOPPED, body.stopped ?: body.pausedCompat)
+                appendUnlessNull(PARAM_CONTENT_LAYOUT, (body.contentLayout ?: body.rootFolderCompat)?.value)
+                appendUnlessNull(PARAM_STOP_CONDITION, body.stopCondition?.value)
+                appendUnlessNull(PARAM_DOWNLOAD_PATH, body.downloadPath)
+                appendUnlessNull(PARAM_USE_DOWNLOAD_PATH, body.useDownloadPath ?: body.downloadPath?.let { true })
                 appendUnlessNull(PARAM_RENAME, body.rename)
                 appendUnlessNull(PARAM_UP_LIMIT, body.upLimit)
                 appendUnlessNull(PARAM_DL_LIMIT, body.dlLimit)
-                appendUnlessNull(PARAM_RATIO_LIMIT, body.ratioLimit)
-                appendUnlessNull(PARAM_SEEDING_TIME_LIMIT, body.seedingTimeLimit?.inWholeSeconds)
-                appendUnlessNull(PARAM_AUTO_TTM, body.autoTMM)
+                appendUnlessNull(PARAM_RATIO_LIMIT, body.ratioLimit?.toRatioLimit())
+                appendUnlessNull(PARAM_SEEDING_TIME_LIMIT, body.seedingTimeLimit?.toLimitInMinutes())
+                appendUnlessNull(PARAM_INACTIVE_SEEDING_TIME_LIMIT, body.inactiveSeedingTimeLimit?.toLimitInMinutes())
+                appendUnlessNull(PARAM_SHARE_LIMIT_ACTION, body.shareLimitAction?.value)
+                appendUnlessNull(PARAM_SHARE_LIMITS_MODE, body.shareLimitsMode?.value)
+                appendUnlessNull(PARAM_AUTO_TMM, body.autoTMM)
+                appendUnlessNull(PARAM_ADD_TO_TOP_OF_QUEUE, body.addToTopOfQueue)
+                appendUnlessNull(PARAM_FORCED, body.forced)
                 appendUnlessNull(PARAM_SEQUENTIAL_DOWNLOAD, body.sequentialDownload)
                 appendUnlessNull(PARAM_FIRST_LAST_PIECE, body.firstLastPiecePriority)
                 (torrentFiles + body.rawTorrents).forEach { (torrentPath, fileContent) ->
@@ -290,7 +365,8 @@ class QBittorrentClient(
                     )
                 }
             }
-        ).orThrow()
+        )
+        return response.toAddTorrentResult(body)
     }
 
     /**
@@ -315,7 +391,7 @@ class QBittorrentClient(
         hashes: List<String> = emptyList()
     ): List<Torrent> {
         return http.get("${config.baseUrl}/api/v2/torrents/info") {
-            parameter("filter", filter.name.lowercase())
+            parameter("filter", filter.serverName)
             parameter("reverse", reverse)
             parameter("limit", limit)
             parameter("offset", offset)
@@ -364,9 +440,12 @@ class QBittorrentClient(
      */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun getPieceStates(hash: String): List<PieceState> {
-        return http.get("${config.baseUrl}/api/v2/torrents/pieceStates") {
+        val states = http.get("${config.baseUrl}/api/v2/torrents/pieceStates") {
             parameter("hash", hash)
-        }.bodyOrThrow()
+        }.bodyOrThrow<List<Int>>()
+        return decodeOrThrow {
+            states.map { value -> PieceState.entries.first { it.value == value } }
+        }
     }
 
     /**
@@ -380,14 +459,14 @@ class QBittorrentClient(
     }
 
     /**
-     * Pause one or more torrents
+     * Stop one or more torrents
      *
      * @param hashes A single torrent hash, list of torrents, or 'all'.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun pauseTorrents(hashes: List<String> = allList) {
+    suspend fun stopTorrents(hashes: List<String> = allList) {
         http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/pause",
+            "${config.baseUrl}/api/v2/torrents/stop",
             formParameters = Parameters.build {
                 append("hashes", hashes.joinToString("|"))
             }
@@ -395,19 +474,27 @@ class QBittorrentClient(
     }
 
     /**
-     * Resume one or more torrents
+     * Start one or more torrents
      *
      * @param hashes A single torrent hash, list of torrents, or 'all'.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun resumeTorrents(hashes: List<String> = allList) {
+    suspend fun startTorrents(hashes: List<String> = allList) {
         http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/resume",
+            "${config.baseUrl}/api/v2/torrents/start",
             formParameters = Parameters.build {
                 append("hashes", hashes.joinToString("|"))
             }
         ).orThrow()
     }
+
+    @Deprecated("Renamed in qBittorrent 5.0", ReplaceWith("stopTorrents(hashes)"))
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun pauseTorrents(hashes: List<String> = allList) = stopTorrents(hashes)
+
+    @Deprecated("Renamed in qBittorrent 5.0", ReplaceWith("startTorrents(hashes)"))
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun resumeTorrents(hashes: List<String> = allList) = startTorrents(hashes)
 
     /**
      * Delete one or more torrents.
@@ -434,9 +521,12 @@ class QBittorrentClient(
      */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun recheckTorrents(hashes: List<String> = allList) {
-        http.get("${config.baseUrl}/api/v2/torrents/recheck") {
-            parameter("hashes", hashes.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/recheck",
+            formParameters = Parameters.build {
+                append("hashes", hashes.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     /**
@@ -444,9 +534,12 @@ class QBittorrentClient(
      */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun reannounceTorrents(hashes: List<String> = allList) {
-        http.get("${config.baseUrl}/api/v2/torrents/reannounce") {
-            parameter("hashes", hashes.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/reannounce",
+            formParameters = Parameters.build {
+                append("hashes", hashes.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
@@ -492,7 +585,7 @@ class QBittorrentClient(
     /** Shutdown qBittorrent */
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun shutdown() {
-        http.get("${config.baseUrl}/api/v2/app/shutdown").orThrow()
+        http.submitForm("${config.baseUrl}/api/v2/app/shutdown").orThrow()
     }
 
     /** Get the default torrent save path, ex. /user/home/downloads */
@@ -538,6 +631,8 @@ class QBittorrentClient(
             formParameters = Parameters.build {
                 append("hash", hash)
                 append("origUrl", originalUrl)
+                // The name since 5.2
+                append("url", originalUrl)
                 append("newUrl", newUrl)
             }
         ).orThrow()
@@ -556,11 +651,13 @@ class QBittorrentClient(
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun removeTrackers(hash: String, urls: List<String>) {
+        // Since 5.1 the server decodes the URLs, 5.0 needs them as they are
+        val encodedUrls = urls.filter { '%' in it }.map { it.replace("%", "%25") }
         http.submitForm(
             "${config.baseUrl}/api/v2/torrents/removeTrackers",
             formParameters = Parameters.build {
                 append("hash", hash)
-                append("urls", urls.joinToString("|"))
+                append("urls", (urls + encodedUrls).joinToString("|"))
             }
         ).orThrow()
     }
@@ -570,14 +667,7 @@ class QBittorrentClient(
         val response = http.get("${config.baseUrl}/api/v2/torrents/trackers") {
             parameter("hash", hash)
         }
-        return if (response.status.isSuccess()) {
-            response.body()
-        } else {
-            if (response.status != HttpStatusCode.NotFound) {
-                response.orThrow()
-            }
-            null
-        }
+        return if (response.status == HttpStatusCode.NotFound) null else response.bodyOrThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
@@ -642,26 +732,61 @@ class QBittorrentClient(
         ).bodyOrThrow()
     }
 
+    /**
+     * @param limit The limit in bytes/second, 0 for no limit.
+     */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun setTorrentDownloadLimit(hashes: List<String> = allList) {
+    suspend fun setTorrentDownloadLimit(hashes: List<String> = allList, limit: Long) {
         http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/downloadLimit",
+            "${config.baseUrl}/api/v2/torrents/setDownloadLimit",
             formParameters = Parameters.build {
                 append("hashes", hashes.joinToString("|"))
+                append("limit", limit.toString())
             }
         ).orThrow()
     }
 
+    @Deprecated("Doesn't set anything without a limit", level = DeprecationLevel.ERROR)
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun setTorrentShareLimits(hashes: List<String> = allList, ratioLimit: Float, seedingTimeLimit: Duration) {
+    suspend fun setTorrentDownloadLimit(hashes: List<String> = allList) {
+        getTorrentDownloadLimit(hashes)
+    }
+
+    /**
+     * Set when torrents have seeded enough. All limits are replaced, those left out use the server's settings.
+     *
+     * @param ratioLimit The share ratio, or [ShareLimits.NO_RATIO_LIMIT].
+     * @param seedingTimeLimit The time since completion, or [ShareLimits.NO_TIME_LIMIT].
+     * @param inactiveSeedingTimeLimit The time without uploads, or [ShareLimits.NO_TIME_LIMIT].
+     * @param action What happens when a limit is reached. Ignored by qBittorrent 5.0 and 5.1.
+     * @param mode Whether one or all limits have to be reached. Ignored before qBittorrent 5.3.
+     */
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun setTorrentShareLimits(
+        hashes: List<String> = allList,
+        ratioLimit: Float = ShareLimits.GLOBAL_RATIO_LIMIT,
+        seedingTimeLimit: Duration = ShareLimits.GLOBAL_TIME_LIMIT,
+        inactiveSeedingTimeLimit: Duration = ShareLimits.GLOBAL_TIME_LIMIT,
+        action: ShareLimitAction = ShareLimitAction.DEFAULT,
+        mode: ShareLimitsMode = ShareLimitsMode.DEFAULT,
+    ) {
         http.submitForm(
             "${config.baseUrl}/api/v2/torrents/setShareLimits",
             formParameters = Parameters.build {
                 append("hashes", hashes.joinToString("|"))
-                append("ratioLimit", ratioLimit.toString())
-                append("seedingTimeLimit", seedingTimeLimit.inWholeSeconds.toString())
+                append(PARAM_RATIO_LIMIT, ratioLimit.toRatioLimit().toString())
+                append(PARAM_SEEDING_TIME_LIMIT, seedingTimeLimit.toLimitInMinutes().toString())
+                append(PARAM_INACTIVE_SEEDING_TIME_LIMIT, inactiveSeedingTimeLimit.toLimitInMinutes().toString())
+                append(PARAM_SHARE_LIMIT_ACTION, action.value)
+                append(PARAM_SHARE_LIMITS_MODE, mode.value)
             }
         ).orThrow()
+    }
+
+    @Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun setTorrentShareLimits(hashes: List<String> = allList, ratioLimit: Float, seedingTimeLimit: Duration) {
+        setTorrentShareLimits(hashes, ratioLimit, seedingTimeLimit, ShareLimits.GLOBAL_TIME_LIMIT)
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
@@ -751,9 +876,9 @@ class QBittorrentClient(
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun removeCategories(names: List<String>) {
         http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/removeCategory",
+            "${config.baseUrl}/api/v2/torrents/removeCategories",
             formParameters = Parameters.build {
-                appendAll("category", names)
+                append("categories", names.joinToString("\n"))
             }
         ).orThrow()
     }
@@ -809,23 +934,29 @@ class QBittorrentClient(
             "${config.baseUrl}/api/v2/torrents/setAutoManagement",
             formParameters = Parameters.build {
                 append("hashes", hashes.joinToString("|"))
-                append("enabled", enabled.toString())
+                append("enable", enabled.toString())
             }
         ).orThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun toggleSequentialDownload(hashes: List<String> = allList) {
-        http.get("${config.baseUrl}/api/v2/torrents/toggleSequentialDownload") {
-            parameter("hashes", hashes.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/toggleSequentialDownload",
+            formParameters = Parameters.build {
+                append("hashes", hashes.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun toggleFirstLastPriority(hashes: List<String> = allList) {
-        http.get("${config.baseUrl}/api/v2/torrents/toggleFirstLastPiecePrio") {
-            parameter("hashes", hashes.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/toggleFirstLastPiecePrio",
+            formParameters = Parameters.build {
+                append("hashes", hashes.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
@@ -850,37 +981,83 @@ class QBittorrentClient(
         ).orThrow()
     }
 
+    /**
+     * Rename or move a file inside of a torrent.
+     *
+     * @param oldPath The current path, relative to the save path as in [TorrentFile.name].
+     * @param newPath The new path, relative to the save path.
+     */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun renameFile(hash: String, id: Int, newName: String) {
-        http.get("${config.baseUrl}/api/v2/torrents/renameFile") {
-            parameter("hash", hash)
-            parameter("id", id)
-            parameter("name", newName)
-        }.orThrow()
+    suspend fun renameFile(hash: String, oldPath: String, newPath: String) {
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/renameFile",
+            formParameters = Parameters.build {
+                append("hash", hash)
+                append("oldPath", oldPath)
+                append("newPath", newPath)
+            }
+        ).orThrow()
     }
 
+    /**
+     * @param id The [TorrentFile.index] of the file.
+     * @param newName The new name, the file stays in its folder.
+     */
+    @Deprecated("qBittorrent needs the paths", ReplaceWith("renameFile(hash, oldPath, newPath)"))
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun renameFile(hash: String, id: Int, newName: String) {
+        val oldPath = getTorrentFiles(hash, listOf(id)).single().name
+        val folder = oldPath.substringBeforeLast('/', missingDelimiterValue = "")
+        renameFile(hash, oldPath, if (folder.isEmpty()) newName else "$folder/$newName")
+    }
+
+    /**
+     * Rename or move a folder inside of a torrent.
+     *
+     * @param oldPath The current path, relative to the save path.
+     * @param newPath The new path, relative to the save path.
+     */
+    @Throws(QBittorrentException::class, CancellationException::class)
+    suspend fun renameFolder(hash: String, oldPath: String, newPath: String) {
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/renameFolder",
+            formParameters = Parameters.build {
+                append("hash", hash)
+                append("oldPath", oldPath)
+                append("newPath", newPath)
+            }
+        ).orThrow()
+    }
+
+    @Deprecated(
+        "Folders have no ID, qBittorrent needs the paths",
+        ReplaceWith("renameFolder(hash, oldPath, newPath)"),
+        DeprecationLevel.ERROR,
+    )
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun renameFolder(hash: String, id: Int, newName: String) {
-        http.get("${config.baseUrl}/api/v2/torrents/renameFolder") {
-            parameter("hash", hash)
-            parameter("id", id)
-            parameter("name", newName)
-        }.orThrow()
+        throw QBittorrentException(UnsupportedOperationException("Can't rename folder $id to $newName without its path"))
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun addPeers(hashes: List<String>, peers: List<String>) {
-        http.get("${config.baseUrl}/api/v2/torrents/addPeers") {
-            parameter("hashes", hashes.joinToString("|"))
-            parameter("peers", peers.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/torrents/addPeers",
+            formParameters = Parameters.build {
+                append("hashes", hashes.joinToString("|"))
+                append("peers", peers.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun banPeers(peers: List<String>) {
-        http.get("${config.baseUrl}/api/v2/transfer/banPeers") {
-            parameter("peers", peers.joinToString("|"))
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/transfer/banPeers",
+            formParameters = Parameters.build {
+                append("peers", peers.joinToString("|"))
+            }
+        ).orThrow()
     }
 
     /** The response is 1 if alternative speed limits are enabled, 0 otherwise. */
@@ -891,7 +1068,7 @@ class QBittorrentClient(
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun toggleSpeedLimitsMode() {
-        http.get("${config.baseUrl}/api/v2/transfer/toggleSpeedLimitsMode").orThrow()
+        http.submitForm("${config.baseUrl}/api/v2/transfer/toggleSpeedLimitsMode").orThrow()
     }
 
     /**
@@ -905,9 +1082,12 @@ class QBittorrentClient(
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun setGlobalDownloadLimit(limit: Int) {
-        http.get("${config.baseUrl}/api/v2/transfer/setDownloadLimit") {
-            parameter("limit", limit)
-        }.orThrow()
+        http.submitForm(
+            "${config.baseUrl}/api/v2/transfer/setDownloadLimit",
+            formParameters = Parameters.build {
+                append("limit", limit.toString())
+            }
+        ).orThrow()
     }
 
     /**
@@ -921,20 +1101,11 @@ class QBittorrentClient(
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun setGlobalUploadLimit(limit: Int) {
-        http.get("${config.baseUrl}/api/v2/transfer/setUploadLimit") {
-            parameter("limit", limit)
-        }.orThrow()
-    }
-}
-
-internal suspend fun login(http: HttpClient, config: QBittorrentClient.Config): HttpResponse {
-    return http.submitForm(
-        "${config.baseUrl}/api/v2/auth/login",
-        formParameters = Parameters.build {
-            append("username", config.username)
-            append("password", config.password)
-        }
-    ) {
-        header("Referer", config.baseUrl)
+        http.submitForm(
+            "${config.baseUrl}/api/v2/transfer/setUploadLimit",
+            formParameters = Parameters.build {
+                append("limit", limit.toString())
+            }
+        ).orThrow()
     }
 }

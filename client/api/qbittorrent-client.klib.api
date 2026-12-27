@@ -6,17 +6,18 @@
 // - Show declarations: true
 
 // Library unique name: <org.drewcarlson:qbittorrent-client>
-final class qbittorrent/QBittorrentClient { // qbittorrent/QBittorrentClient|null[0]
+final class qbittorrent/QBittorrentClient : kotlin/AutoCloseable { // qbittorrent/QBittorrentClient|null[0]
     constructor <init>(kotlin/String, kotlin/String = ..., kotlin/String = ..., kotlin.time/Duration = ..., io.ktor.client/HttpClient = ..., kotlinx.coroutines/CoroutineDispatcher = ...) // qbittorrent/QBittorrentClient.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.time.Duration;io.ktor.client.HttpClient;kotlinx.coroutines.CoroutineDispatcher){}[0]
 
     final val isSyncing // qbittorrent/QBittorrentClient.isSyncing|{}isSyncing[0]
         final fun <get-isSyncing>(): kotlin/Boolean // qbittorrent/QBittorrentClient.isSyncing.<get-isSyncing>|<get-isSyncing>(){}[0]
 
+    final fun close() // qbittorrent/QBittorrentClient.close|close(){}[0]
     final fun observeMainData(): kotlinx.coroutines.flow/Flow<qbittorrent.models/MainData> // qbittorrent/QBittorrentClient.observeMainData|observeMainData(){}[0]
     final fun observeTorrent(kotlin/String, kotlin/Boolean = ...): kotlinx.coroutines.flow/Flow<qbittorrent.models/Torrent> // qbittorrent/QBittorrentClient.observeTorrent|observeTorrent(kotlin.String;kotlin.Boolean){}[0]
     final fun observeTorrentPeers(kotlin/String): kotlinx.coroutines.flow/Flow<qbittorrent.models/TorrentPeers> // qbittorrent/QBittorrentClient.observeTorrentPeers|observeTorrentPeers(kotlin.String){}[0]
     final suspend fun addPeers(kotlin.collections/List<kotlin/String>, kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.addPeers|addPeers(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
-    final suspend fun addTorrent(kotlin/Function1<qbittorrent.models/AddTorrentBody, kotlin/Unit>) // qbittorrent/QBittorrentClient.addTorrent|addTorrent(kotlin.Function1<qbittorrent.models.AddTorrentBody,kotlin.Unit>){}[0]
+    final suspend fun addTorrent(kotlin/Function1<qbittorrent.models/AddTorrentBody, kotlin/Unit>): qbittorrent.models/AddTorrentResult // qbittorrent/QBittorrentClient.addTorrent|addTorrent(kotlin.Function1<qbittorrent.models.AddTorrentBody,kotlin.Unit>){}[0]
     final suspend fun addTorrentTags(kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.addTorrentTags|addTorrentTags(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun addTrackers(kotlin/String, kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.addTrackers|addTrackers(kotlin.String;kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun banPeers(kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.banPeers|banPeers(kotlin.collections.List<kotlin.String>){}[0]
@@ -35,6 +36,7 @@ final class qbittorrent/QBittorrentClient { // qbittorrent/QBittorrentClient|nul
     final suspend fun getGlobalTransferInfo(): qbittorrent.models/GlobalTransferInfo // qbittorrent/QBittorrentClient.getGlobalTransferInfo|getGlobalTransferInfo(){}[0]
     final suspend fun getGlobalUploadLimit(): kotlin/Int // qbittorrent/QBittorrentClient.getGlobalUploadLimit|getGlobalUploadLimit(){}[0]
     final suspend fun getLogs(kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Int = ...): kotlin.collections/List<qbittorrent.models/LogEntry> // qbittorrent/QBittorrentClient.getLogs|getLogs(kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int){}[0]
+    final suspend fun getMainData(): qbittorrent.models/MainData // qbittorrent/QBittorrentClient.getMainData|getMainData(){}[0]
     final suspend fun getPeerLogs(kotlin/Int = ...): kotlin.collections/List<qbittorrent.models/PeerLog> // qbittorrent/QBittorrentClient.getPeerLogs|getPeerLogs(kotlin.Int){}[0]
     final suspend fun getPieceHashes(kotlin/String): kotlin.collections/List<kotlin/String> // qbittorrent/QBittorrentClient.getPieceHashes|getPieceHashes(kotlin.String){}[0]
     final suspend fun getPieceStates(kotlin/String): kotlin.collections/List<qbittorrent.models/PieceState> // qbittorrent/QBittorrentClient.getPieceStates|getPieceStates(kotlin.String){}[0]
@@ -61,7 +63,9 @@ final class qbittorrent/QBittorrentClient { // qbittorrent/QBittorrentClient|nul
     final suspend fun removeTorrentTags(kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.removeTorrentTags|removeTorrentTags(kotlin.collections.List<kotlin.String>;kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun removeTrackers(kotlin/String, kotlin.collections/List<kotlin/String>) // qbittorrent/QBittorrentClient.removeTrackers|removeTrackers(kotlin.String;kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun renameFile(kotlin/String, kotlin/Int, kotlin/String) // qbittorrent/QBittorrentClient.renameFile|renameFile(kotlin.String;kotlin.Int;kotlin.String){}[0]
+    final suspend fun renameFile(kotlin/String, kotlin/String, kotlin/String) // qbittorrent/QBittorrentClient.renameFile|renameFile(kotlin.String;kotlin.String;kotlin.String){}[0]
     final suspend fun renameFolder(kotlin/String, kotlin/Int, kotlin/String) // qbittorrent/QBittorrentClient.renameFolder|renameFolder(kotlin.String;kotlin.Int;kotlin.String){}[0]
+    final suspend fun renameFolder(kotlin/String, kotlin/String, kotlin/String) // qbittorrent/QBittorrentClient.renameFolder|renameFolder(kotlin.String;kotlin.String;kotlin.String){}[0]
     final suspend fun resumeTorrents(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.resumeTorrents|resumeTorrents(kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun setAutoTorrentManagement(kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean) // qbittorrent/QBittorrentClient.setAutoTorrentManagement|setAutoTorrentManagement(kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
     final suspend fun setFilePriority(kotlin/String, kotlin.collections/List<kotlin/Int>, kotlin/Int) // qbittorrent/QBittorrentClient.setFilePriority|setFilePriority(kotlin.String;kotlin.collections.List<kotlin.Int>;kotlin.Int){}[0]
@@ -72,11 +76,15 @@ final class qbittorrent/QBittorrentClient { // qbittorrent/QBittorrentClient|nul
     final suspend fun setSuperSeeding(kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean) // qbittorrent/QBittorrentClient.setSuperSeeding|setSuperSeeding(kotlin.collections.List<kotlin.String>;kotlin.Boolean){}[0]
     final suspend fun setTorrentCategory(kotlin.collections/List<kotlin/String> = ..., kotlin/String) // qbittorrent/QBittorrentClient.setTorrentCategory|setTorrentCategory(kotlin.collections.List<kotlin.String>;kotlin.String){}[0]
     final suspend fun setTorrentDownloadLimit(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.setTorrentDownloadLimit|setTorrentDownloadLimit(kotlin.collections.List<kotlin.String>){}[0]
+    final suspend fun setTorrentDownloadLimit(kotlin.collections/List<kotlin/String> = ..., kotlin/Long) // qbittorrent/QBittorrentClient.setTorrentDownloadLimit|setTorrentDownloadLimit(kotlin.collections.List<kotlin.String>;kotlin.Long){}[0]
     final suspend fun setTorrentLocation(kotlin.collections/List<kotlin/String> = ..., kotlin/String) // qbittorrent/QBittorrentClient.setTorrentLocation|setTorrentLocation(kotlin.collections.List<kotlin.String>;kotlin.String){}[0]
     final suspend fun setTorrentName(kotlin/String, kotlin/String) // qbittorrent/QBittorrentClient.setTorrentName|setTorrentName(kotlin.String;kotlin.String){}[0]
+    final suspend fun setTorrentShareLimits(kotlin.collections/List<kotlin/String> = ..., kotlin/Float = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., qbittorrent.models/ShareLimitAction = ..., qbittorrent.models/ShareLimitsMode = ...) // qbittorrent/QBittorrentClient.setTorrentShareLimits|setTorrentShareLimits(kotlin.collections.List<kotlin.String>;kotlin.Float;kotlin.time.Duration;kotlin.time.Duration;qbittorrent.models.ShareLimitAction;qbittorrent.models.ShareLimitsMode){}[0]
     final suspend fun setTorrentShareLimits(kotlin.collections/List<kotlin/String> = ..., kotlin/Float, kotlin.time/Duration) // qbittorrent/QBittorrentClient.setTorrentShareLimits|setTorrentShareLimits(kotlin.collections.List<kotlin.String>;kotlin.Float;kotlin.time.Duration){}[0]
     final suspend fun setTorrentUploadLimit(kotlin.collections/List<kotlin/String> = ..., kotlin/Long) // qbittorrent/QBittorrentClient.setTorrentUploadLimit|setTorrentUploadLimit(kotlin.collections.List<kotlin.String>;kotlin.Long){}[0]
     final suspend fun shutdown() // qbittorrent/QBittorrentClient.shutdown|shutdown(){}[0]
+    final suspend fun startTorrents(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.startTorrents|startTorrents(kotlin.collections.List<kotlin.String>){}[0]
+    final suspend fun stopTorrents(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.stopTorrents|stopTorrents(kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun toggleFirstLastPriority(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.toggleFirstLastPriority|toggleFirstLastPriority(kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun toggleSequentialDownload(kotlin.collections/List<kotlin/String> = ...) // qbittorrent/QBittorrentClient.toggleSequentialDownload|toggleSequentialDownload(kotlin.collections.List<kotlin.String>){}[0]
     final suspend fun toggleSpeedLimitsMode() // qbittorrent/QBittorrentClient.toggleSpeedLimitsMode|toggleSpeedLimitsMode(){}[0]
@@ -90,6 +98,8 @@ final class qbittorrent/QBittorrentClient { // qbittorrent/QBittorrentClient|nul
             final fun <get-SEEDING_LIMIT_GLOBAL>(): kotlin/Int // qbittorrent/QBittorrentClient.Companion.SEEDING_LIMIT_GLOBAL.<get-SEEDING_LIMIT_GLOBAL>|<get-SEEDING_LIMIT_GLOBAL>(){}[0]
         final const val SEEDING_LIMIT_NONE // qbittorrent/QBittorrentClient.Companion.SEEDING_LIMIT_NONE|{}SEEDING_LIMIT_NONE[0]
             final fun <get-SEEDING_LIMIT_NONE>(): kotlin/Int // qbittorrent/QBittorrentClient.Companion.SEEDING_LIMIT_NONE.<get-SEEDING_LIMIT_NONE>|<get-SEEDING_LIMIT_NONE>(){}[0]
+
+        final fun withApiKey(kotlin/String, kotlin/String, kotlin.time/Duration = ..., io.ktor.client/HttpClient = ..., kotlinx.coroutines/CoroutineDispatcher = ...): qbittorrent/QBittorrentClient // qbittorrent/QBittorrentClient.Companion.withApiKey|withApiKey(kotlin.String;kotlin.String;kotlin.time.Duration;io.ktor.client.HttpClient;kotlinx.coroutines.CoroutineDispatcher){}[0]
     }
 }
 

@@ -9,6 +9,8 @@ import io.ktor.http.*
 import io.ktor.util.*
 import io.ktor.util.date.*
 import io.ktor.utils.io.*
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 /**
  * A Ktor client plugin which forwards errors that occur before requests
@@ -31,6 +33,8 @@ internal object ErrorTransformer : HttpClientPlugin<ErrorTransformer, ErrorTrans
             try {
                 proceed()
             } catch (e: Throwable) {
+                // Cancelling the caller isn't an error of the request
+                currentCoroutineContext().ensureActive()
                 val responseData = HttpResponseData(
                     statusCode = HttpStatusCode(-1, ""),
                     requestTime = GMTDate(),

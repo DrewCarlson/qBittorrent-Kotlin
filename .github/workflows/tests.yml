@@ -126,23 +126,23 @@ jobs:
 
       - name: Test Apple Targets
         if: startsWith(matrix.os, 'macos')
-        run: ./gradlew macosArm64Test # iosTest tvosTest watchosX86Test
+        run: ./gradlew macosArm64Test -PserverTests=true # iosTest tvosTest watchosX86Test
 
       - name: Test Jvm Target
         if: startsWith(matrix.os, 'ubuntu')
-        run: ./gradlew jvmTest
+        run: ./gradlew jvmTest -PserverTests=true
 
       - name: Test Linux Target
         if: startsWith(matrix.os, 'ubuntu')
-        run: ./gradlew linuxX64Test
+        run: ./gradlew linuxX64Test -PserverTests=true
 
       - name: Test Js Targets
         if: startsWith(matrix.os, 'ubuntu')
-        run: ./gradlew jsNodeTest
+        run: ./gradlew jsNodeTest -PserverTests=true
 
       - name: Test Windows Target
         if: startsWith(matrix.os, 'windows')
-        run: ./gradlew mingwX64Test
+        run: ./gradlew mingwX64Test -PserverTests=true
 
       - name: Publish Test Reports
         uses: mikepenz/action-junit-report@v4
@@ -157,4 +157,56 @@ jobs:
         if: always()
         with:
           name: test-reports-${{ matrix.os }}
+          path: client/build/reports/tests/**/**
+
+  server-versions:
+    name: qBittorrent ${{ matrix.version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [ 5.0.5-1, 5.1.4-2, 5.2.4-1, 5.3.2-1 ]
+    runs-on: ubuntu-24.04
+    needs: [ file-changes ]
+    if: needs.file-changes.outputs.any == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Start qBittorrent
+        run: |
+          wget "https://github.com/webtorrent/webtorrent.io/raw/ae9660a25fd387a4b78d65e4205f111cab6e3da9/static/torrents/big-buck-bunny.torrent" -O ~/bbb.torrent
+          config="$RUNNER_TEMP/config/qBittorrent/config"
+          mkdir -p "$config"
+          echo '
+          [LegalNotice]
+          Accepted=true
+          [Preferences]
+          WebUI\Enabled=true
+          WebUI\Username=admin
+          WebUI\Password_PBKDF2="@ByteArray(LcUuuGLBt/EdVIK+5OXJiw==:hnn+qrlOHqQoGNz0ieICrciBGotuiRqo4wdX5VmXBE4EsGwxTGNY+QyUDRDwoRCU2qpfKqVbU1tdK9XT/unNFg==)"
+          WebUI\Port=9090
+          WebUI\MaxAuthenticationFailCount=10000
+          ' > "$config/qBittorrent.conf"
+          docker run --detach --name qbittorrent --publish 9090:9090 \
+            --env QBT_LEGAL_NOTICE=confirm --env QBT_WEBUI_PORT=9090 \
+            --volume "$RUNNER_TEMP/config:/config" \
+            qbittorrentofficial/qbittorrent-nox:${{ matrix.version }}
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:9090
+
+      - name: Test
+        run: ./gradlew :qbittorrent-client:jvmTest -PserverTests=true
+
+      - name: Show the server's log
+        if: failure()
+        run: docker logs qbittorrent
+
+      - name: Archive test reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports-qbittorrent-${{ matrix.version }}
           path: client/build/reports/tests/**/**

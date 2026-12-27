@@ -9,6 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.flow.SharingStarted.Companion.Eagerly
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.yield
 import kotlinx.serialization.json.*
 import kotlinx.serialization.serializer
@@ -34,12 +35,11 @@ internal abstract class DataSync<T>(
     private val serializer = serializer(requireNotNull(typeInfo.kotlinType))
     private val state = MutableStateFlow<DataStatePair<T>>(null to null)
     private val isSyncingState = state.subscriptionCount.map { it > 0 }.stateIn(syncScope, Eagerly, false)
-    private val atomicSyncRid = AtomicReference(0L)
-    private var syncRid: Long
-        get() = atomicSyncRid.value
-        set(value) {
-            atomicSyncRid.value = value
-        }
+
+    // All updates applied to each other, only used by the sync loop
+    private var currentData: JsonObject? = null
+    private var syncRid = 0L
+
     private val syncLoopJob = syncScope.launch {
         while (true) {
             // Wait for the first subscribers
@@ -53,8 +53,10 @@ internal abstract class DataSync<T>(
         return isSyncingState.value
     }
 
-    fun observeData(): Flow<DataStatePair<T>> {
-        return state
+    fun observeData(): Flow<DataStatePair<T>> = flow {
+        // An error from before was meant for earlier subscribers, the next request may succeed
+        val previousError = state.value.second
+        emitAll(state.filter { (_, error) -> error == null || error !== previousError })
     }
 
     fun close() {
@@ -63,36 +65,29 @@ internal abstract class DataSync<T>(
 
     private suspend fun syncData() {
         try {
-            // Get the current MainData value, fetching the initial data if required
-            val (initialMainData, _) = state.updateAndGet { (mainData, error) ->
-                if (error == null) {
-                    (mainData ?: fetchData(0).bodyOrThrow(typeInfo)) to null
-                } else {
-                    // Last request produced an error, try it again
-                    fetchData(syncRid).bodyOrThrow<T>(typeInfo) to null
-                }
-            }
-
-            delay(config.syncInterval)
-
-            val mainDataJson = json.encodeToJsonElement(serializer, initialMainData).mutateJson()
-            // Patch MainData while there is at least one subscriber
+            // Update the data while there is at least one subscriber
             while (isSyncingState.value) {
-                if (syncRid == Long.MAX_VALUE) syncRid = 0
-
-                // Fetch the next MainData patch and merge into existing model, remove any error
-                state.value = mainDataJson.applyPatch(fetchData(++syncRid).bodyOrThrow()) to null
-
+                val update = fetchData(syncRid).bodyOrThrow<JsonObject>()
+                state.value = applyUpdate(update) to null
                 delay(config.syncInterval)
             }
         } catch (e: QBittorrentException) {
-            // Failed to fetch patch, keep current MainData and add the error
-            state.update { (mainData, _) -> mainData to e }
-            // Wait for error emission
-            state.first { (_, error) -> error != null }
-            yield()
-            // Active state subscribers have seen the error, clear it
-            state.update { (mainData, _) -> mainData to null }
+            // Keep the current data and add the error, subscribers complete with it
+            state.update { (data, _) -> data to e }
+            withTimeoutOrNull(config.syncInterval) {
+                isSyncingState.first { isSyncing -> !isSyncing }
+            }
+        }
+    }
+
+    /** Everything the server has at the moment. It isn't shared with the subscribers, whose next update is a full one. */
+    suspend fun fetchAll(): T {
+        val data = fetchData(rid = 0).bodyOrThrow<JsonObject>()
+        try {
+            @Suppress("UNCHECKED_CAST")
+            return json.decodeFromJsonElement(serializer, null.applyUpdate(data, nestedObjectKeys)) as T
+        } catch (e: Exception) {
+            throw QBittorrentException(e)
         }
     }
 
@@ -103,19 +98,22 @@ internal abstract class DataSync<T>(
         }
     }
 
-    private fun MutableMap<String, JsonElement>.applyPatch(newObject: JsonObject): T {
-        merge(newObject, nestedObjectKeys)
-        nestedObjectKeys.forEach { key -> dropRemoved(key) }
-        dropRemovedStrings("tags")
+    private fun applyUpdate(update: JsonObject): T {
+        try {
+            val newData = currentData.applyUpdate(update, nestedObjectKeys)
 
-        // Note: Create new model instance here so that one update event includes
-        // identifiers of removed data
-        @Suppress("UNCHECKED_CAST")
-        val mainData: T = json.decodeFromJsonElement(serializer, JsonObject(this)) as T
-
-        nestedObjectKeys.forEach { key -> resetRemoved(key) }
-        resetRemoved("tags")
-        return mainData
+            @Suppress("UNCHECKED_CAST")
+            val data = json.decodeFromJsonElement(serializer, newData) as T
+            currentData = newData
+            // The server sends the changes since the last response that we confirm
+            syncRid = update["rid"]?.jsonPrimitive?.longOrNull ?: 0
+            return data
+        } catch (e: Exception) {
+            // Start over with a full update
+            currentData = null
+            syncRid = 0
+            throw QBittorrentException(e)
+        }
     }
 }
 

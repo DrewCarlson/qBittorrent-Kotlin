@@ -12,6 +12,7 @@ import qbittorrent.models.*
 import qbittorrent.models.preferences.ProxyType
 import qbittorrent.models.preferences.TorrentEncryption
 import kotlin.test.*
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 const val TEST_MAGNET_URL =
@@ -22,6 +23,9 @@ expect val isWindows: Boolean
 
 val TEST_TIMEOUT = 10.seconds
 
+/**
+ * Runs against a real server, see the README. Enabled with `-PserverTests=true`.
+ */
 class QBittorrentClientTests {
 
     private lateinit var httpClient: HttpClient
@@ -60,8 +64,12 @@ class QBittorrentClientTests {
             client.login()
         }
 
-        assertEquals(200, error.response?.status?.value)
-        assertEquals("Fails.", error.message)
+        // 5.0 and 5.1 answer 200 with "Fails."
+        if (error.response?.status?.value == 200) {
+            assertEquals("Fails.", error.message)
+        } else {
+            assertEquals(401, error.response?.status?.value)
+        }
     }
 
     @Test
@@ -146,6 +154,59 @@ class QBittorrentClientTests {
     }
 
     @Test
+    fun testAddExistingTorrentIsRefused() = runTest {
+        assertEquals(AddTorrentResult.Status.ADDED, client.addTorrent { urls.add(TEST_MAGNET_URL) }.status)
+        Default { delay(1.seconds) }
+        assertEquals(AddTorrentResult.Status.REFUSED, client.addTorrent { urls.add(TEST_MAGNET_URL) }.status)
+    }
+
+    @Test
+    fun testAddTorrentWithOptions() = runTest {
+        client.addTorrent {
+            urls.add(TEST_MAGNET_URL)
+            tags += listOf("one", "two")
+            category = "test"
+            stopped = true
+            autoTMM = false
+            ratioLimit = 2f
+            seedingTimeLimit = 90.minutes
+            inactiveSeedingTimeLimit = ShareLimits.NO_TIME_LIMIT
+            shareLimitAction = ShareLimitAction.STOP
+        }
+        Default { delay(1.seconds) }
+
+        val torrent = client.getTorrents(category = "test", tag = "two").single()
+        assertEquals(listOf("one", "two"), torrent.tags.sorted())
+        assertEquals(Torrent.State.STOPPED_DL, torrent.state)
+        assertEquals(TEST_HASH, torrent.infohashV1)
+        assertEquals(2f, torrent.ratioLimit)
+        assertEquals(90, torrent.seedingTimeLimit)
+        assertEquals(-1, torrent.inactiveSeedingTimeLimit)
+
+        client.setTorrentShareLimits(listOf(TEST_HASH), ratioLimit = 3f)
+        val changed = client.getTorrents(hashes = listOf(TEST_HASH)).single()
+        assertEquals(3f, changed.ratioLimit)
+        assertEquals(-2, changed.seedingTimeLimit)
+    }
+
+    @Test
+    fun testStartAndStopTorrent() = runTest {
+        client.addTorrent {
+            urls.add(TEST_MAGNET_URL)
+            stopped = true
+        }
+        Default { delay(1.seconds) }
+
+        client.startTorrents(listOf(TEST_HASH))
+        Default { delay(1.seconds) }
+        assertNotEquals(Torrent.State.STOPPED_DL, client.getTorrents().single().state)
+
+        client.stopTorrents(listOf(TEST_HASH))
+        Default { delay(1.seconds) }
+        assertEquals(Torrent.State.STOPPED_DL, client.getTorrents().single().state)
+    }
+
+    @Test
     fun testMainDataSyncingIsStoppedByDefault() = runTest {
         assertFalse(client.isSyncing)
     }
@@ -199,7 +260,7 @@ class QBittorrentClientTests {
         client.addTorrent {
             urls.add(TEST_MAGNET_URL)
             skipChecking = true
-            paused = true
+            stopped = true
         }
         client.observeTorrent(TEST_HASH, waitIfMissing = false)
             .test(timeout = TEST_TIMEOUT) {

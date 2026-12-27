@@ -1,11 +1,16 @@
 public final class qbittorrent/models/AddTorrentBody {
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Float;Lkotlin/time/Duration;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Float;Lkotlin/time/Duration;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAddToTopOfQueue ()Ljava/lang/Boolean;
 	public final fun getAutoTMM ()Ljava/lang/Boolean;
 	public final fun getCategory ()Ljava/lang/String;
+	public final fun getContentLayout ()Lqbittorrent/models/ContentLayout;
 	public final fun getCookie ()Ljava/lang/String;
 	public final fun getDlLimit ()Ljava/lang/Long;
+	public final fun getDownloadPath ()Ljava/lang/String;
 	public final fun getFirstLastPiecePriority ()Ljava/lang/Boolean;
+	public final fun getForced ()Ljava/lang/Boolean;
+	public final fun getInactiveSeedingTimeLimit-FghU774 ()Lkotlin/time/Duration;
 	public final fun getPaused ()Ljava/lang/Boolean;
 	public final fun getRatioLimit ()Ljava/lang/Float;
 	public final fun getRawTorrents ()Ljava/util/Map;
@@ -14,16 +19,26 @@ public final class qbittorrent/models/AddTorrentBody {
 	public final fun getSavepath ()Ljava/lang/String;
 	public final fun getSeedingTimeLimit-FghU774 ()Lkotlin/time/Duration;
 	public final fun getSequentialDownload ()Ljava/lang/Boolean;
+	public final fun getShareLimitAction ()Lqbittorrent/models/ShareLimitAction;
+	public final fun getShareLimitsMode ()Lqbittorrent/models/ShareLimitsMode;
 	public final fun getSkipChecking ()Ljava/lang/Boolean;
+	public final fun getStopCondition ()Lqbittorrent/models/StopCondition;
+	public final fun getStopped ()Ljava/lang/Boolean;
 	public final fun getTags ()Ljava/util/List;
 	public final fun getTorrents ()Ljava/util/List;
 	public final fun getUpLimit ()Ljava/lang/Long;
 	public final fun getUrls ()Ljava/util/List;
+	public final fun getUseDownloadPath ()Ljava/lang/Boolean;
+	public final fun setAddToTopOfQueue (Ljava/lang/Boolean;)V
 	public final fun setAutoTMM (Ljava/lang/Boolean;)V
 	public final fun setCategory (Ljava/lang/String;)V
+	public final fun setContentLayout (Lqbittorrent/models/ContentLayout;)V
 	public final fun setCookie (Ljava/lang/String;)V
 	public final fun setDlLimit (Ljava/lang/Long;)V
+	public final fun setDownloadPath (Ljava/lang/String;)V
 	public final fun setFirstLastPiecePriority (Ljava/lang/Boolean;)V
+	public final fun setForced (Ljava/lang/Boolean;)V
+	public final fun setInactiveSeedingTimeLimit-BwNAW2A (Lkotlin/time/Duration;)V
 	public final fun setPaused (Ljava/lang/Boolean;)V
 	public final fun setRatioLimit (Ljava/lang/Float;)V
 	public final fun setRename (Ljava/lang/String;)V
@@ -31,8 +46,35 @@ public final class qbittorrent/models/AddTorrentBody {
 	public final fun setSavepath (Ljava/lang/String;)V
 	public final fun setSeedingTimeLimit-BwNAW2A (Lkotlin/time/Duration;)V
 	public final fun setSequentialDownload (Ljava/lang/Boolean;)V
+	public final fun setShareLimitAction (Lqbittorrent/models/ShareLimitAction;)V
+	public final fun setShareLimitsMode (Lqbittorrent/models/ShareLimitsMode;)V
 	public final fun setSkipChecking (Ljava/lang/Boolean;)V
+	public final fun setStopCondition (Lqbittorrent/models/StopCondition;)V
+	public final fun setStopped (Ljava/lang/Boolean;)V
 	public final fun setUpLimit (Ljava/lang/Long;)V
+	public final fun setUseDownloadPath (Ljava/lang/Boolean;)V
+}
+
+public final class qbittorrent/models/AddTorrentResult {
+	public fun <init> (Lqbittorrent/models/AddTorrentResult$Status;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Lqbittorrent/models/AddTorrentResult$Status;Ljava/util/List;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddedCount ()Ljava/lang/Integer;
+	public final fun getAddedIds ()Ljava/util/List;
+	public final fun getPendingCount ()Ljava/lang/Integer;
+	public final fun getRefusedCount ()Ljava/lang/Integer;
+	public final fun getStatus ()Lqbittorrent/models/AddTorrentResult$Status;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class qbittorrent/models/AddTorrentResult$Status : java/lang/Enum {
+	public static final field ADDED Lqbittorrent/models/AddTorrentResult$Status;
+	public static final field PENDING Lqbittorrent/models/AddTorrentResult$Status;
+	public static final field REFUSED Lqbittorrent/models/AddTorrentResult$Status;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/AddTorrentResult$Status;
+	public static fun values ()[Lqbittorrent/models/AddTorrentResult$Status;
 }
 
 public final class qbittorrent/models/BuildInfo {
@@ -65,8 +107,10 @@ public final class qbittorrent/models/BuildInfo$Companion {
 
 public final class qbittorrent/models/Category {
 	public static final field Companion Lqbittorrent/models/Category$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDownloadPath ()Ljava/lang/String;
 	public final fun getName ()Ljava/lang/String;
 	public final fun getSavePath ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -99,6 +143,21 @@ public final class qbittorrent/models/ConnectionStatus : java/lang/Enum {
 }
 
 public final class qbittorrent/models/ConnectionStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class qbittorrent/models/ContentLayout : java/lang/Enum {
+	public static final field Companion Lqbittorrent/models/ContentLayout$Companion;
+	public static final field NO_SUBFOLDER Lqbittorrent/models/ContentLayout;
+	public static final field ORIGINAL Lqbittorrent/models/ContentLayout;
+	public static final field SUBFOLDER Lqbittorrent/models/ContentLayout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/ContentLayout;
+	public static fun values ()[Lqbittorrent/models/ContentLayout;
+}
+
+public final class qbittorrent/models/ContentLayout$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -234,15 +293,17 @@ public final class qbittorrent/models/PieceState : java/lang/Enum {
 	public static final field DOWNLOADING Lqbittorrent/models/PieceState;
 	public static final field MISSING Lqbittorrent/models/PieceState;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/PieceState;
 	public static fun values ()[Lqbittorrent/models/PieceState;
 }
 
 public final class qbittorrent/models/QBittorrentPrefs {
 	public static final field Companion Lqbittorrent/models/QBittorrentPrefs$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;IZZZZZZLjava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZIIIZIIIZFLqbittorrent/models/preferences/MaxRatioAction;IZZIIIIIIIZLqbittorrent/models/preferences/BittorrentProtocol;ZZZIIZIIIILqbittorrent/models/preferences/SchedulerDays;ZZZLqbittorrent/models/preferences/TorrentEncryption;ZLqbittorrent/models/preferences/ProxyType;Ljava/lang/String;IZZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/String;ZLjava/util/List;Ljava/lang/String;IZLjava/lang/String;Ljava/lang/String;ZZZIIIZZZLjava/util/List;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZLqbittorrent/models/preferences/DyndnsService;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZZLjava/lang/String;ZLjava/util/List;ZLjava/util/List;ZILjava/lang/String;ZZILjava/util/List;ILjava/lang/String;Ljava/lang/String;IIIZZZLjava/lang/Boolean;ZIIIZZIIIIILqbittorrent/models/preferences/UploadChokingAlgorithm;Lqbittorrent/models/preferences/UploadSlotsBehavior;ILqbittorrent/models/preferences/UtpTcpMixedMode;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;IZZZZZZLjava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZIIIZIIIZFLqbittorrent/models/preferences/MaxRatioAction;IZZIIIIIIIZLqbittorrent/models/preferences/BittorrentProtocol;ZZZIIZIIIILqbittorrent/models/preferences/SchedulerDays;ZZZLqbittorrent/models/preferences/TorrentEncryption;ZLqbittorrent/models/preferences/ProxyType;Ljava/lang/String;IZZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/String;ZLjava/util/List;Ljava/lang/String;IZLjava/lang/String;Ljava/lang/String;ZZZIIIZZZLjava/util/List;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZLqbittorrent/models/preferences/DyndnsService;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZZLjava/lang/String;ZLjava/util/List;ZLjava/util/List;ZILjava/lang/String;ZZILjava/util/List;ILjava/lang/String;Ljava/lang/String;IIIZZZLjava/lang/Boolean;ZIIIZZIIIIILqbittorrent/models/preferences/UploadChokingAlgorithm;Lqbittorrent/models/preferences/UploadSlotsBehavior;ILqbittorrent/models/preferences/UtpTcpMixedMode;IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;IZZZZZZLjava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZIIIZIIIZFLqbittorrent/models/preferences/MaxRatioAction;IZZIIIIIIIZLqbittorrent/models/preferences/BittorrentProtocol;ZZZIIZIIIILqbittorrent/models/preferences/SchedulerDays;ZZZLqbittorrent/models/preferences/TorrentEncryption;ZLqbittorrent/models/preferences/ProxyType;Ljava/lang/String;IZZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/String;ZLjava/util/List;Ljava/lang/String;IZLjava/lang/String;Ljava/lang/String;ZZZIIIZZZLjava/util/List;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZLqbittorrent/models/preferences/DyndnsService;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZZLjava/lang/String;ZLjava/util/List;ZLjava/util/List;ZILjava/lang/String;ZZILjava/util/List;ILjava/lang/String;Ljava/lang/String;IIIZZZLjava/lang/Boolean;ZIIIZZIIIIILqbittorrent/models/preferences/UploadChokingAlgorithm;Lqbittorrent/models/preferences/UploadSlotsBehavior;ILqbittorrent/models/preferences/UtpTcpMixedMode;Ljava/lang/Boolean;Lqbittorrent/models/ContentLayout;Lqbittorrent/models/StopCondition;Ljava/lang/Boolean;Ljava/lang/Integer;Lqbittorrent/models/ShareLimitsMode;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;IZZZZZZLjava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZIIIZIIIZFLqbittorrent/models/preferences/MaxRatioAction;IZZIIIIIIIZLqbittorrent/models/preferences/BittorrentProtocol;ZZZIIZIIIILqbittorrent/models/preferences/SchedulerDays;ZZZLqbittorrent/models/preferences/TorrentEncryption;ZLqbittorrent/models/preferences/ProxyType;Ljava/lang/String;IZZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/String;ZLjava/util/List;Ljava/lang/String;IZLjava/lang/String;Ljava/lang/String;ZZZIIIZZZLjava/util/List;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZLqbittorrent/models/preferences/DyndnsService;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZZLjava/lang/String;ZLjava/util/List;ZLjava/util/List;ZILjava/lang/String;ZZILjava/util/List;ILjava/lang/String;Ljava/lang/String;IIIZZZLjava/lang/Boolean;ZIIIZZIIIIILqbittorrent/models/preferences/UploadChokingAlgorithm;Lqbittorrent/models/preferences/UploadSlotsBehavior;ILqbittorrent/models/preferences/UtpTcpMixedMode;Ljava/lang/Boolean;Lqbittorrent/models/ContentLayout;Lqbittorrent/models/StopCondition;Ljava/lang/Boolean;Ljava/lang/Integer;Lqbittorrent/models/ShareLimitsMode;IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddStoppedEnabled ()Ljava/lang/Boolean;
 	public final fun getAddTrackers ()Ljava/util/List;
 	public final fun getAddTrackersEnabled ()Z
 	public final fun getAltDlLimit ()I
@@ -312,6 +373,8 @@ public final class qbittorrent/models/QBittorrentPrefs {
 	public final fun getMaxActiveUploads ()I
 	public final fun getMaxConnections ()I
 	public final fun getMaxConnectionsPerTorrent ()I
+	public final fun getMaxInactiveSeedingTime ()Ljava/lang/Integer;
+	public final fun getMaxInactiveSeedingTimeEnabled ()Ljava/lang/Boolean;
 	public final fun getMaxRatio ()F
 	public final fun getMaxRatioAction ()Lqbittorrent/models/preferences/MaxRatioAction;
 	public final fun getMaxRatioEnabled ()Z
@@ -354,6 +417,7 @@ public final class qbittorrent/models/QBittorrentPrefs {
 	public final fun getSendBufferLowWatermark ()I
 	public final fun getSendBufferWatermark ()I
 	public final fun getSendBufferWatermarkFactor ()I
+	public final fun getShareLimitsMode ()Lqbittorrent/models/ShareLimitsMode;
 	public final fun getSlowTorrentDlRateThreshold ()I
 	public final fun getSlowTorrentInactiveTimer ()I
 	public final fun getSlowTorrentUlRateThreshold ()I
@@ -363,6 +427,8 @@ public final class qbittorrent/models/QBittorrentPrefs {
 	public final fun getTempPath ()Ljava/lang/String;
 	public final fun getTempPathEnabled ()Z
 	public final fun getTorrentChangedTmmEnabled ()Z
+	public final fun getTorrentContentLayout ()Lqbittorrent/models/ContentLayout;
+	public final fun getTorrentStopCondition ()Lqbittorrent/models/StopCondition;
 	public final fun getUpLimit ()I
 	public final fun getUploadChokingAlgorithm ()Lqbittorrent/models/preferences/UploadChokingAlgorithm;
 	public final fun getUploadSlotsBehavior ()Lqbittorrent/models/preferences/UploadSlotsBehavior;
@@ -464,15 +530,72 @@ public final class qbittorrent/models/ServerState$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class qbittorrent/models/ShareLimitAction : java/lang/Enum {
+	public static final field Companion Lqbittorrent/models/ShareLimitAction$Companion;
+	public static final field DEFAULT Lqbittorrent/models/ShareLimitAction;
+	public static final field ENABLE_SUPER_SEEDING Lqbittorrent/models/ShareLimitAction;
+	public static final field REMOVE Lqbittorrent/models/ShareLimitAction;
+	public static final field REMOVE_WITH_CONTENT Lqbittorrent/models/ShareLimitAction;
+	public static final field STOP Lqbittorrent/models/ShareLimitAction;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/ShareLimitAction;
+	public static fun values ()[Lqbittorrent/models/ShareLimitAction;
+}
+
+public final class qbittorrent/models/ShareLimitAction$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class qbittorrent/models/ShareLimits {
+	public static final field GLOBAL_RATIO_LIMIT F
+	public static final field INSTANCE Lqbittorrent/models/ShareLimits;
+	public static final field NO_RATIO_LIMIT F
+	public final fun getGLOBAL_TIME_LIMIT-UwyO8pc ()J
+	public final fun getNO_TIME_LIMIT-UwyO8pc ()J
+}
+
+public final class qbittorrent/models/ShareLimitsMode : java/lang/Enum {
+	public static final field Companion Lqbittorrent/models/ShareLimitsMode$Companion;
+	public static final field DEFAULT Lqbittorrent/models/ShareLimitsMode;
+	public static final field MATCH_ALL Lqbittorrent/models/ShareLimitsMode;
+	public static final field MATCH_ANY Lqbittorrent/models/ShareLimitsMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/ShareLimitsMode;
+	public static fun values ()[Lqbittorrent/models/ShareLimitsMode;
+}
+
+public final class qbittorrent/models/ShareLimitsMode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class qbittorrent/models/StopCondition : java/lang/Enum {
+	public static final field Companion Lqbittorrent/models/StopCondition$Companion;
+	public static final field FILES_CHECKED Lqbittorrent/models/StopCondition;
+	public static final field METADATA_RECEIVED Lqbittorrent/models/StopCondition;
+	public static final field NONE Lqbittorrent/models/StopCondition;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/StopCondition;
+	public static fun values ()[Lqbittorrent/models/StopCondition;
+}
+
+public final class qbittorrent/models/StopCondition$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class qbittorrent/models/Torrent {
 	public static final field Companion Lqbittorrent/models/Torrent$Companion;
-	public fun <init> (JJZFLjava/lang/String;JJLjava/lang/String;JJFFJZZLjava/lang/String;JLjava/lang/String;FJLjava/lang/String;IIIIIFFFLjava/lang/String;JJZJLqbittorrent/models/Torrent$State;ZLjava/util/List;JJJLjava/lang/String;JJJJ)V
+	public fun <init> (JJZFLjava/lang/String;JJLjava/lang/String;JJFFJZZLjava/lang/String;JLjava/lang/String;FJLjava/lang/String;IIIIIFFFLjava/lang/String;JJZJLqbittorrent/models/Torrent$State;ZLjava/util/List;JJJLjava/lang/String;JJJJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/String;JJLqbittorrent/models/ShareLimitAction;Lqbittorrent/models/ShareLimitsMode;Ljava/lang/String;)V
+	public synthetic fun <init> (JJZFLjava/lang/String;JJLjava/lang/String;JJFFJZZLjava/lang/String;JLjava/lang/String;FJLjava/lang/String;IIIIIFFFLjava/lang/String;JJZJLqbittorrent/models/Torrent$State;ZLjava/util/List;JJJLjava/lang/String;JJJJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/Boolean;Ljava/lang/String;JJLqbittorrent/models/ShareLimitAction;Lqbittorrent/models/ShareLimitsMode;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAddedOn ()J
 	public final fun getAmountLeft ()J
 	public final fun getAutoTmm ()Z
 	public final fun getAvailability ()F
 	public final fun getCategory ()Ljava/lang/String;
+	public final fun getComment ()Ljava/lang/String;
 	public final fun getCompleted ()J
 	public final fun getCompletedOn ()J
 	public final fun getConnectedLeechers ()I
@@ -480,15 +603,22 @@ public final class qbittorrent/models/Torrent {
 	public final fun getContentPath ()Ljava/lang/String;
 	public final fun getDlLimit ()J
 	public final fun getDlspeed ()J
+	public final fun getDownloadPath ()Ljava/lang/String;
 	public final fun getDownloaded ()F
 	public final fun getDownloadedSession ()F
+	public final fun getError ()Ljava/lang/String;
 	public final fun getEta ()J
 	public final fun getFirstLastPiecePriority ()Z
 	public final fun getForceStart ()Z
+	public final fun getHasMetadata ()Z
 	public final fun getHash ()Ljava/lang/String;
+	public final fun getInactiveSeedingTimeLimit ()J
+	public final fun getInfohashV1 ()Ljava/lang/String;
+	public final fun getInfohashV2 ()Ljava/lang/String;
 	public final fun getLastActivity ()J
 	public final fun getLeechersInSwarm ()I
 	public final fun getMagnetUri ()Ljava/lang/String;
+	public final fun getMaxInactiveSeedingTime ()J
 	public final fun getMaxRatio ()F
 	public final fun getMaxSeedingTime ()J
 	public final fun getName ()Ljava/lang/String;
@@ -496,12 +626,15 @@ public final class qbittorrent/models/Torrent {
 	public final fun getProgress ()F
 	public final fun getRatio ()F
 	public final fun getRatioLimit ()F
+	public final fun getRootPath ()Ljava/lang/String;
 	public final fun getSavePath ()Ljava/lang/String;
 	public final fun getSeedingTime ()J
 	public final fun getSeedingTimeLimit ()J
 	public final fun getSeedsInSwarm ()I
 	public final fun getSeenCompleted ()J
 	public final fun getSequentialDownload ()Z
+	public final fun getShareLimitAction ()Lqbittorrent/models/ShareLimitAction;
+	public final fun getShareLimitsMode ()Lqbittorrent/models/ShareLimitsMode;
 	public final fun getSize ()J
 	public final fun getState ()Lqbittorrent/models/Torrent$State;
 	public final fun getSuperSeeding ()Z
@@ -514,6 +647,7 @@ public final class qbittorrent/models/Torrent {
 	public final fun getUploaded ()J
 	public final fun getUploadedSession ()J
 	public fun hashCode ()I
+	public final fun isPrivate ()Ljava/lang/Boolean;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -597,14 +731,20 @@ public final class qbittorrent/models/TorrentFile$Companion {
 public final class qbittorrent/models/TorrentFilter : java/lang/Enum {
 	public static final field ACTIVE Lqbittorrent/models/TorrentFilter;
 	public static final field ALL Lqbittorrent/models/TorrentFilter;
+	public static final field CHECKING Lqbittorrent/models/TorrentFilter;
 	public static final field COMPLETED Lqbittorrent/models/TorrentFilter;
 	public static final field DOWNLOADING Lqbittorrent/models/TorrentFilter;
+	public static final field ERRORED Lqbittorrent/models/TorrentFilter;
 	public static final field INACTIVE Lqbittorrent/models/TorrentFilter;
+	public static final field MOVING Lqbittorrent/models/TorrentFilter;
 	public static final field PAUSED Lqbittorrent/models/TorrentFilter;
 	public static final field RESUMED Lqbittorrent/models/TorrentFilter;
+	public static final field RUNNING Lqbittorrent/models/TorrentFilter;
+	public static final field SEEDING Lqbittorrent/models/TorrentFilter;
 	public static final field STALLED Lqbittorrent/models/TorrentFilter;
 	public static final field STALLED_DOWNLOADING Lqbittorrent/models/TorrentFilter;
 	public static final field STALLED_UPLOADING Lqbittorrent/models/TorrentFilter;
+	public static final field STOPPED Lqbittorrent/models/TorrentFilter;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/TorrentFilter;
 	public static fun values ()[Lqbittorrent/models/TorrentFilter;
@@ -776,6 +916,9 @@ public final class qbittorrent/models/TrackerStatus : java/lang/Enum {
 	public static final field DISABLED Lqbittorrent/models/TrackerStatus;
 	public static final field NOT_CONTACTED Lqbittorrent/models/TrackerStatus;
 	public static final field NOT_WORKING Lqbittorrent/models/TrackerStatus;
+	public static final field TRACKER_ERROR Lqbittorrent/models/TrackerStatus;
+	public static final field UNKNOWN Lqbittorrent/models/TrackerStatus;
+	public static final field UNREACHABLE Lqbittorrent/models/TrackerStatus;
 	public static final field UPDATING Lqbittorrent/models/TrackerStatus;
 	public static final field WORKING Lqbittorrent/models/TrackerStatus;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -811,6 +954,7 @@ public final class qbittorrent/models/Webseed$Companion {
 public final class qbittorrent/models/preferences/BittorrentProtocol : java/lang/Enum {
 	public static final field TCP Lqbittorrent/models/preferences/BittorrentProtocol;
 	public static final field TCP_AND_UTP Lqbittorrent/models/preferences/BittorrentProtocol;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/BittorrentProtocol;
 	public static final field UTP Lqbittorrent/models/preferences/BittorrentProtocol;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
@@ -821,6 +965,8 @@ public final class qbittorrent/models/preferences/BittorrentProtocol : java/lang
 public final class qbittorrent/models/preferences/DyndnsService : java/lang/Enum {
 	public static final field DyDNS Lqbittorrent/models/preferences/DyndnsService;
 	public static final field NOIP Lqbittorrent/models/preferences/DyndnsService;
+	public static final field NONE Lqbittorrent/models/preferences/DyndnsService;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/DyndnsService;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/DyndnsService;
@@ -828,8 +974,11 @@ public final class qbittorrent/models/preferences/DyndnsService : java/lang/Enum
 }
 
 public final class qbittorrent/models/preferences/MaxRatioAction : java/lang/Enum {
+	public static final field ENABLE_SUPER_SEEDING Lqbittorrent/models/preferences/MaxRatioAction;
 	public static final field PAUSE_TORRENT Lqbittorrent/models/preferences/MaxRatioAction;
 	public static final field REMOVE_TORRENT Lqbittorrent/models/preferences/MaxRatioAction;
+	public static final field REMOVE_TORRENT_AND_FILES Lqbittorrent/models/preferences/MaxRatioAction;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/MaxRatioAction;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/MaxRatioAction;
@@ -842,6 +991,7 @@ public final class qbittorrent/models/preferences/ProxyType : java/lang/Enum {
 	public static final field NONE Lqbittorrent/models/preferences/ProxyType;
 	public static final field SOCKS4 Lqbittorrent/models/preferences/ProxyType;
 	public static final field SOCKS5 Lqbittorrent/models/preferences/ProxyType;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/ProxyType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/ProxyType;
 	public static fun values ()[Lqbittorrent/models/preferences/ProxyType;
@@ -944,6 +1094,7 @@ public final class qbittorrent/models/preferences/SchedulerDays : java/lang/Enum
 	public static final field SUNDAY Lqbittorrent/models/preferences/SchedulerDays;
 	public static final field THURSDAY Lqbittorrent/models/preferences/SchedulerDays;
 	public static final field TUESDAY Lqbittorrent/models/preferences/SchedulerDays;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/SchedulerDays;
 	public static final field WEDNESDAY Lqbittorrent/models/preferences/SchedulerDays;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
@@ -955,6 +1106,7 @@ public final class qbittorrent/models/preferences/TorrentEncryption : java/lang/
 	public static final field FORCE_ENCRYPTION_OFF Lqbittorrent/models/preferences/TorrentEncryption;
 	public static final field FORCE_ENCRYPTION_ON Lqbittorrent/models/preferences/TorrentEncryption;
 	public static final field PREFER_ENCRYPTION Lqbittorrent/models/preferences/TorrentEncryption;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/TorrentEncryption;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/TorrentEncryption;
@@ -965,6 +1117,7 @@ public final class qbittorrent/models/preferences/UploadChokingAlgorithm : java/
 	public static final field ANTI_LEECH Lqbittorrent/models/preferences/UploadChokingAlgorithm;
 	public static final field FASTEST_UPLOAD Lqbittorrent/models/preferences/UploadChokingAlgorithm;
 	public static final field ROUND_ROBIN Lqbittorrent/models/preferences/UploadChokingAlgorithm;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/UploadChokingAlgorithm;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/UploadChokingAlgorithm;
@@ -973,6 +1126,7 @@ public final class qbittorrent/models/preferences/UploadChokingAlgorithm : java/
 
 public final class qbittorrent/models/preferences/UploadSlotsBehavior : java/lang/Enum {
 	public static final field FIXED_SLOTS Lqbittorrent/models/preferences/UploadSlotsBehavior;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/UploadSlotsBehavior;
 	public static final field UPLOAD_RATE_BASED Lqbittorrent/models/preferences/UploadSlotsBehavior;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
@@ -983,6 +1137,7 @@ public final class qbittorrent/models/preferences/UploadSlotsBehavior : java/lan
 public final class qbittorrent/models/preferences/UtpTcpMixedMode : java/lang/Enum {
 	public static final field PEER_PROPORTIONAL Lqbittorrent/models/preferences/UtpTcpMixedMode;
 	public static final field PREFER_TCP Lqbittorrent/models/preferences/UtpTcpMixedMode;
+	public static final field UNKNOWN Lqbittorrent/models/preferences/UtpTcpMixedMode;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue ()I
 	public static fun valueOf (Ljava/lang/String;)Lqbittorrent/models/preferences/UtpTcpMixedMode;

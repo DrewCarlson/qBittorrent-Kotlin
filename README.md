@@ -8,15 +8,15 @@ Multiplatform Kotlin wrapper for the [qBittorrent](https://github.com/qbittorren
 
 **Features**
 
-- Targets qBittorrent (v5) WebUI API [v2.11.3](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0))
+- Supports qBittorrent 5.0 to 5.3 (Web API [2.11.2 to 2.16.2](https://github.com/qbittorrent/qBittorrent/blob/master/WebAPI_Changelog.md))
 - Two modules: `client` contains all the HTTP code, `models` contains only the serializable data models
-- Automatic authentication handling when interacting with the API
+- Automatic authentication handling when interacting with the API, or authentication with an API key
 - [Coroutine Flow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/index.html) APIs wrapping the syncing endpoints
 - Add torrents with HTTP/Magnet URLs and file paths
 
 ## Usage
 
-For a comprehensive list of available endpoints and to understand the returned data, see the [qBittorrent API Docs](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)).
+For a comprehensive list of available endpoints and to understand the returned data, see the [qBittorrent API Docs](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-5.0)).
 
 QBittorrentClient only requires `baseUrl` assuming default credentials are used.
 ```kotlin
@@ -31,9 +31,20 @@ val client = QBittorrentClient(
 )
 ```
 
+With qBittorrent 5.2 or later, an API key can be used instead of the username and password:
+```kotlin
+val client = QBittorrentClient.withApiKey(
+    baseUrl = "http://localhost:8080",
+    apiKey = "qbt_...",
+)
+```
+
+qBittorrent bans an address after a few failed logins. If it refuses the username and password, the client
+doesn't try them again until `login()` is called.
+
 **Add a new torrent:**
 ```kotlin
-client.addTorrent {
+val result = client.addTorrent {
     // Add HTTP/Magnet URLs:
     urls.add("magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a")
     // Or torrent file paths:
@@ -42,6 +53,15 @@ client.addTorrent {
     rawTorrents["my.torrent"] = getFileBytes()
     // ... configure other optional parameters
     savepath = "/downloads"
+    stopped = true
+    ratioLimit = 2f
+    seedingTimeLimit = 48.hours // or ShareLimits.NO_TIME_LIMIT
+    shareLimitAction = ShareLimitAction.STOP
+}
+when (result.status) {
+    AddTorrentResult.Status.ADDED -> println("Added ${result.addedIds}") // IDs require qBittorrent 5.2
+    AddTorrentResult.Status.PENDING -> println("qBittorrent is downloading the .torrent file")
+    AddTorrentResult.Status.REFUSED -> println("The torrent exists already or is invalid")
 }
 ```
 
@@ -73,7 +93,7 @@ When all instances of these `Flow`s are completed/cancelled no API endpoints wil
 client.setPreferences {
     QBittorrentPrefs::bannedIps set listOf("1.1.1.1", "8.8.8.8")
     QBittorrentPrefs::maxRatioAction set MaxRatioAction.PAUSE_TORRENT
-    QBittorrentPrefs::createSubfolderEnabled set true
+    QBittorrentPrefs::torrentContentLayout set ContentLayout.SUBFOLDER
     // etc..
 }
 ```
@@ -125,6 +145,13 @@ dependencies {
   implementation("io.ktor:ktor-client-js:$ktor_version")
 }
 ``` 
+
+## Tests
+
+`./gradlew jvmTest` runs the tests that don't need a server.
+The tests in `QBittorrentClientTests` run against qBittorrent at `http://localhost:9090` with the username `admin` and
+the password `adminadmin`, and need [this file](https://github.com/webtorrent/webtorrent.io/raw/ae9660a25fd387a4b78d65e4205f111cab6e3da9/static/torrents/big-buck-bunny.torrent)
+as `~/bbb.torrent`. They remove that torrent again. Enable them with `./gradlew jvmTest -PserverTests=true`.
 
 ## License
 ```

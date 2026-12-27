@@ -9,7 +9,8 @@ class QBittorrentPrefsBuilder {
     private val prefs = mutableMapOf<String, JsonElement>()
 
     @Suppress("UNCHECKED_CAST")
-    fun <T : Any> set(property: KProperty1<QBittorrentPrefs, T>, value: T?) {
+    fun <T : Any> set(property: KProperty1<QBittorrentPrefs, T?>, value: T?) {
+        require((value as? Enum<*>)?.name != "UNKNOWN") { "UNKNOWN can't be set for ${property.name}" }
         val serialName = QBittorrentPrefsSerialNameMap.map(property.name)
         prefs[serialName] = when {
             value == null -> JsonNull
@@ -18,7 +19,7 @@ class QBittorrentPrefsBuilder {
     }
 
     @JvmName("setInfix")
-    infix fun <T : Any> KProperty1<QBittorrentPrefs, T>.set(value: T?) {
+    infix fun <T : Any> KProperty1<QBittorrentPrefs, T?>.set(value: T?) {
         set(this, value)
     }
 

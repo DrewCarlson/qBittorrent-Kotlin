@@ -3,6 +3,7 @@ package qbittorrent.models
 import dev.drewhamilton.poko.Poko
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import qbittorrent.models.serialization.ClampedIntSerializer
 
 @Poko
 @Serializable
@@ -59,12 +60,16 @@ class ServerState(
     @SerialName("refresh_interval")
     val refreshInterval: Int,
 
+    /** Limited to [Int.MAX_VALUE] */
+    @Serializable(with = ClampedIntSerializer::class)
     @SerialName("total_buffers_size")
     val totalBuffersSize: Int,
 
     @SerialName("total_peer_connections")
     val totalPeerConnections: Int,
 
+    /** Limited to [Int.MAX_VALUE] */
+    @Serializable(with = ClampedIntSerializer::class)
     @SerialName("total_queued_size")
     val totalQueuedSize: Int,
 

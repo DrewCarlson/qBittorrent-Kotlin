@@ -2,59 +2,62 @@ package qbittorrent.internal
 
 import kotlinx.serialization.json.*
 
-internal val emptyArray = buildJsonArray { }
+/**
+ * Applies the response of a sync endpoint to the data received so far.
+ *
+ * A full update replaces everything. Others only have what changed: objects in [nestedObjectKeys]
+ * are merged by their ID, new tags are appended and `*_removed` lists what is gone.
+ */
+internal fun JsonObject?.applyUpdate(update: JsonObject, nestedObjectKeys: List<String>): JsonObject {
+    val isFullUpdate = this == null || (update["full_update"] as? JsonPrimitive)?.booleanOrNull == true
+    if (isFullUpdate) return replaceWith(update, nestedObjectKeys)
 
-internal fun MutableMap<String, JsonElement>.resetRemoved(key: String) {
-    put("${key}_removed", emptyArray)
-}
-
-internal fun MutableMap<String, JsonElement>.dropRemoved(key: String) {
-    val removeKeys = get("${key}_removed").toStringList()
-    if (removeKeys.isNotEmpty()) {
-        val items = checkNotNull(get(key)).jsonObject.toMutableMap()
-        removeKeys.forEach(items::remove)
-        put(key, JsonObject(items))
-    }
-}
-
-internal fun MutableMap<String, JsonElement>.dropRemovedStrings(key: String) {
-    val removeKeys = get("${key}_removed").toStringList()
-    if (removeKeys.isNotEmpty()) {
-        val tags = checkNotNull(get(key)).jsonArray
-            .map { it.jsonPrimitive.content }
-            .filterNot(removeKeys::contains)
-            .toMutableList()
-        put(key, JsonArray(tags.map(::JsonPrimitive)))
-    }
-}
-
-internal fun MutableMap<String, JsonElement>.merge(
-    newJson: JsonObject,
-    nestedObjectKeys: List<String>,
-): MutableMap<String, JsonElement> {
-    forEach { (key, currentValue) ->
-        val update = when (val newValue = newJson[key] ?: return@forEach) {
-            is JsonPrimitive, is JsonArray -> newValue
-            is JsonObject -> {
-                val actualObject = (if (currentValue is JsonNull) newValue else currentValue).mutateJson()
-                if (nestedObjectKeys.contains(key)) {
-                    (newValue.keys - actualObject.keys).forEach { newHash ->
-                        actualObject[newHash] = checkNotNull(newValue[newHash]).jsonObject
-                    }
-                }
-                JsonObject(actualObject.merge(newValue.jsonObject, emptyList()))
-            }
+    val result = this.orEmpty().filterKeys { !it.endsWith(REMOVED_SUFFIX) && it != "full_update" }.toMutableMap()
+    update.forEach { (key, newValue) ->
+        val currentValue = result[key]
+        result[key] = when {
+            key in nestedObjectKeys -> mergeItems(currentValue as? JsonObject, newValue.jsonObject)
+            key == TAGS_KEY -> JsonArray(((currentValue as? JsonArray).orEmpty() + newValue.jsonArray).distinct())
+            currentValue is JsonObject && newValue is JsonObject -> JsonObject(currentValue + newValue)
+            else -> newValue
         }
-
-        put(key, update)
     }
-    return this
+    nestedObjectKeys.forEach { key ->
+        val removed = update.removedKeys(key)
+        (result[key] as? JsonObject)?.let { result[key] = JsonObject(it - removed) }
+    }
+    val removedTags = update.removedKeys(TAGS_KEY)
+    (result[TAGS_KEY] as? JsonArray)?.let { tags ->
+        result[TAGS_KEY] = JsonArray(tags.filterNot { it.jsonPrimitive.content in removedTags })
+    }
+    return JsonObject(result)
 }
 
-internal fun JsonElement?.toStringList(): List<String> {
-    return this?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()
+private const val TAGS_KEY = "tags"
+private const val REMOVED_SUFFIX = "_removed"
+
+/** The server doesn't say what was removed before a full update, so this adds it. */
+private fun JsonObject?.replaceWith(update: JsonObject, nestedObjectKeys: List<String>): JsonObject {
+    if (this == null) return update
+    val removed = nestedObjectKeys.associate { key ->
+        val oldKeys = (this[key] as? JsonObject)?.keys.orEmpty()
+        val newKeys = (update[key] as? JsonObject)?.keys.orEmpty()
+        "$key$REMOVED_SUFFIX" to JsonArray((oldKeys - newKeys).map(::JsonPrimitive))
+    }
+    val oldTags = (this[TAGS_KEY] as? JsonArray).orEmpty().toSet()
+    val newTags = (update[TAGS_KEY] as? JsonArray).orEmpty().toSet()
+    return JsonObject(update + removed + ("$TAGS_KEY$REMOVED_SUFFIX" to JsonArray((oldTags - newTags).toList())))
 }
 
-internal fun JsonElement?.mutateJson(): MutableMap<String, JsonElement> {
-    return this?.jsonObject?.toMutableMap() ?: mutableMapOf()
+private fun mergeItems(current: JsonObject?, changes: JsonObject): JsonObject {
+    val result = current.orEmpty().toMutableMap()
+    changes.forEach { (id, item) ->
+        val currentItem = result[id]
+        result[id] = if (currentItem is JsonObject && item is JsonObject) JsonObject(currentItem + item) else item
+    }
+    return JsonObject(result)
+}
+
+private fun JsonObject.removedKeys(key: String): Set<String> {
+    return (this["$key$REMOVED_SUFFIX"] as? JsonArray).orEmpty().mapTo(mutableSetOf()) { it.jsonPrimitive.content }
 }

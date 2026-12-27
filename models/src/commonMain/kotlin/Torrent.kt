@@ -5,6 +5,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import qbittorrent.models.serialization.CommaListSerializer
 import qbittorrent.models.serialization.GenerateSerialNameMapper
+import qbittorrent.models.serialization.TorrentStateSerializer
 import kotlin.reflect.KProperty1
 
 @Poko
@@ -61,7 +62,7 @@ class Torrent(
     /** Maximum share ratio until torrent is stopped from seeding/uploading */
     @SerialName("max_ratio")
     val maxRatio: Float,
-    /** Maximum seeding time (seconds) until torrent is stopped from seeding */
+    /** Maximum seeding time (minutes) until torrent is stopped from seeding */
     @SerialName("max_seeding_time")
     val maxSeedingTime: Long,
     /** Torrent name */
@@ -80,17 +81,17 @@ class Torrent(
     val connectedSeeds: Int,
     /** Torrent priority. Returns -1 if queuing is disabled or torrent is in seed mode */
     val priority: Int,
-    /** Torrent progress (percentage/100) */
+    /** Torrent progress (percentage/100). Rounded, use [amountLeft] to find out if a torrent is complete. */
     val progress: Float,
     /** Torrent share ratio. Max ratio value: 9999. */
     val ratio: Float,
-    /**  */
+    /** The torrent's own share ratio limit, see [ShareLimits] for the special values */
     @SerialName("ratio_limit")
     val ratioLimit: Float,
     /** Path where this torrent's data is stored */
     @SerialName("save_path")
     val savePath: String,
-    /**  */
+    /** The torrent's own seeding time limit (minutes), -1 for no limit, -2 for the global limit */
     @SerialName("seeding_time_limit")
     val seedingTimeLimit: Long,
     /** Time (Unix Epoch) when this torrent was last seen complete */
@@ -102,6 +103,7 @@ class Torrent(
     /** Total size (bytes) of files selected for download */
     val size: Long,
     /** Torrent state. */
+    @Serializable(with = TorrentStateSerializer::class)
     val state: State,
     /** True if super seeding is enabled */
     @SerialName("super_seeding")
@@ -130,7 +132,41 @@ class Torrent(
     val uploadedSession: Long,
     /** Torrent upload speed (bytes/s) */
     @SerialName("upspeed")
-    val uploadSpeed: Long
+    val uploadSpeed: Long,
+    /** The v1 info hash, or an empty string for torrents that only have a v2 hash */
+    @SerialName("infohash_v1")
+    val infohashV1: String = "",
+    /** The v2 info hash, or an empty string for torrents that only have a v1 hash */
+    @SerialName("infohash_v2")
+    val infohashV2: String = "",
+    /** Absolute path of the torrent's root folder, or an empty string if it has none */
+    @SerialName("root_path")
+    val rootPath: String = "",
+    /** Path where incomplete files are stored, or an empty string if it's the same as [savePath] */
+    @SerialName("download_path")
+    val downloadPath: String = "",
+    /** False while the details of a magnet link haven't been received */
+    @SerialName("has_metadata")
+    val hasMetadata: Boolean = false,
+    /** True if the torrent is from a private tracker, null while there's no metadata */
+    @SerialName("private")
+    val isPrivate: Boolean? = null,
+    /** Comment of the torrent's creator */
+    val comment: String = "",
+    /** The torrent's own limit of the time without uploads (minutes), -1 for no limit, -2 for the global limit */
+    @SerialName("inactive_seeding_time_limit")
+    val inactiveSeedingTimeLimit: Long = ShareLimits.GLOBAL,
+    /** Maximum time without uploads (minutes) until torrent is stopped from seeding, -1 for no limit */
+    @SerialName("max_inactive_seeding_time")
+    val maxInactiveSeedingTime: Long = ShareLimits.NONE,
+    /** What happens when a share limit is reached, null before qBittorrent 5.2 */
+    @SerialName("share_limit_action")
+    val shareLimitAction: ShareLimitAction? = null,
+    /** Whether one or all share limits have to be reached, null before qBittorrent 5.3 */
+    @SerialName("share_limits_mode")
+    val shareLimitsMode: ShareLimitsMode? = null,
+    /** Why the torrent is in the [State.ERROR] state. Empty if there's no error or the server doesn't send it. */
+    val error: String = "",
 ) {
     @Serializable
     enum class State {
@@ -188,6 +224,7 @@ class Torrent(
         @SerialName("moving")
         MOVING,
 
+        /** Sent by qBittorrent, also used for states this version of the library doesn't know */
         @SerialName("unknown")
         UNKNOWN
     }

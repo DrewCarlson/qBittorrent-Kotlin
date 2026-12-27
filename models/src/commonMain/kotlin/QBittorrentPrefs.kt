@@ -10,6 +10,7 @@ import qbittorrent.models.serialization.GenerateSerialNameMapper
 import qbittorrent.models.serialization.NewLineListSerializer
 import qbittorrent.models.serialization.SemiColonListSerializer
 
+/** The passwords aren't part of [toString], [equals] and [hashCode], so that they don't get into logs. */
 @Poko
 @GeneratePropertySerializerMapper
 @GenerateSerialNameMapper
@@ -18,9 +19,11 @@ class QBittorrentPrefs(
     /** Currently selected language (e.g. en_GB for English) */
     val locale: String,
     /** True if a subfolder should be created when adding a torrent */
+    @Deprecated("Not used by qBittorrent 5", ReplaceWith("torrentContentLayout"))
     @SerialName("create_subfolder_enabled")
     val createSubfolderEnabled: Boolean? = null,
     /** True if torrents should be added in a Paused state */
+    @Deprecated("Not used by qBittorrent 5", ReplaceWith("addStoppedEnabled"))
     @SerialName("start_paused_enabled")
     val startPausedEnabled: Boolean? = null,
     /** */
@@ -57,12 +60,12 @@ class QBittorrentPrefs(
     @Serializable(with = ScanDirSerializer::class)
     @SerialName("scan_dirs")
     val scanDirs: List<ScanDir>,
-    /** Path to directory to copy .torrent files to. Slashes are used as path separators */
+    /** Path to directory to copy .torrent files to. Slashes are used as path separators. Empty since qBittorrent 5.3, which doesn't send it. */
     @SerialName("export_dir")
-    val exportDir: String,
-    /** Path to directory to copy .torrent files of completed downloads to. Slashes are used as path separators */
+    val exportDir: String = "",
+    /** Path to directory to copy .torrent files of completed downloads to. Slashes are used as path separators. Empty since qBittorrent 5.3, which doesn't send it. */
     @SerialName("export_dir_fin")
-    val exportDirFinished: String,
+    val exportDirFinished: String = "",
     /** True if e-mail notification should be enabled */
     @SerialName("mail_notification_enabled")
     val mailNotificationEnabled: Boolean,
@@ -75,18 +78,19 @@ class QBittorrentPrefs(
     /** smtp server for e-mail notifications */
     @SerialName("mail_notification_smtp")
     val mailNotificationSmtp: String,
-    /** True if smtp server requires SSL connection */
+    /** True if smtp server requires SSL connection. False since qBittorrent 5.3, which doesn't send it. */
     @SerialName("mail_notification_ssl_enabled")
-    val mailNotificationSslEnabled: Boolean,
+    val mailNotificationSslEnabled: Boolean = false,
     /** True if smtp server requires authentication */
     @SerialName("mail_notification_auth_enabled")
     val mailNotificationAuthEnabled: Boolean,
     /** Username for smtp authentication */
     @SerialName("mail_notification_username")
     val mailNotificationUsername: String,
-    /** Password for smtp authentication */
+    /** Password for smtp authentication, empty if the server doesn't send it */
+    @Poko.Skip
     @SerialName("mail_notification_password")
-    val mailNotificationPassword: String,
+    val mailNotificationPassword: String = "",
     /** True if external program should be run after torrent has finished downloading */
     @SerialName("autorun_enabled")
     val autorunEnabled: Boolean,
@@ -210,6 +214,7 @@ class QBittorrentPrefs(
     @SerialName("anonymous_mode")
     val anonymousMode: Boolean,
     /**  */
+    @Serializable(with = ProxyTypeSerializer::class)
     @SerialName("proxy_type")
     val proxyType: ProxyType,
     /** Proxy IP address or domain name */
@@ -227,9 +232,10 @@ class QBittorrentPrefs(
     /** Username for proxy authentication */
     @SerialName("proxy_username")
     val proxyUsername: String,
-    /** Password for proxy authentication */
+    /** Password for proxy authentication, empty if the server doesn't send it */
+    @Poko.Skip
     @SerialName("proxy_password")
-    val proxyPassword: String,
+    val proxyPassword: String = "",
     /** True if proxy is only used for torrents */
     @SerialName("proxy_torrents_only")
     val proxyTorrentsOnly: Boolean? = null,
@@ -259,6 +265,7 @@ class QBittorrentPrefs(
     @SerialName("web_ui_username")
     val webUiUsername: String,
     /** Plaintext WebUI password, not readable, write-only */
+    @Poko.Skip
     @SerialName("web_ui_password")
     val webUiPassword: String? = null,
     /** True if WebUI CSRF protection is enabled */
@@ -317,9 +324,10 @@ class QBittorrentPrefs(
     /** Username for DDNS service */
     @SerialName("dyndns_username")
     val dyndnsUsername: String,
-    /** Password for DDNS service */
+    /** Password for DDNS service, empty if the server doesn't send it */
+    @Poko.Skip
     @SerialName("dyndns_password")
-    val dyndnsPassword: String,
+    val dyndnsPassword: String = "",
     /** Your DDNS domain name */
     @SerialName("dyndns_domain")
     val dyndnsDomain: String,
@@ -455,4 +463,22 @@ class QBittorrentPrefs(
     @Serializable(with = UtpTcpMixedModeSerializer::class)
     @SerialName("utp_tcp_mixed_mode")
     val utpTcpMixedMode: UtpTcpMixedMode,
+    /** True if torrents are added in the stopped state */
+    @SerialName("add_stopped_enabled")
+    val addStoppedEnabled: Boolean? = null,
+    /** Whether the files of new torrents are placed in a subfolder */
+    @SerialName("torrent_content_layout")
+    val torrentContentLayout: ContentLayout? = null,
+    /** When new torrents are stopped by themselves */
+    @SerialName("torrent_stop_condition")
+    val torrentStopCondition: StopCondition? = null,
+    /** True if the time without uploads is limited */
+    @SerialName("max_inactive_seeding_time_enabled")
+    val maxInactiveSeedingTimeEnabled: Boolean? = null,
+    /** Number of minutes without uploads after which a torrent has seeded enough */
+    @SerialName("max_inactive_seeding_time")
+    val maxInactiveSeedingTime: Int? = null,
+    /** Whether one or all share limits have to be reached, null before qBittorrent 5.3 */
+    @SerialName("share_limits_mode")
+    val shareLimitsMode: ShareLimitsMode? = null,
 )

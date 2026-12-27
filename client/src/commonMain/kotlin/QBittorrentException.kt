@@ -8,7 +8,8 @@ import io.ktor.client.statement.*
  *
  * If a [response] is set, the error occurred because the server responded
  * with an error.  If no [response] is provided, the [cause] will contain
- * an exception that was produced before executing the request.
+ * an exception that was produced before executing the request, or while
+ * decoding the response.
  */
 class QBittorrentException : Exception {
 

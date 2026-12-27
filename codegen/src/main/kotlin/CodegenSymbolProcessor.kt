@@ -70,6 +70,9 @@ class CodegenSymbolProcessor(
         val serializerName = "${enumName}Serializer"
         val enumTypeName = classDeclaration.asType(emptyList()).toTypeName()
 
+        // An UNKNOWN entry keeps new values of the server from failing the whole response
+        val hasUnknownEntry = classDeclaration.declarations.any { it.simpleName.asString() == "UNKNOWN" }
+
         val classSpec = TypeSpec.objectBuilder(serializerName)
             .addModifiers(KModifier.INTERNAL)
             .addSuperinterface(KSerializer::class.asTypeName().parameterizedBy(enumTypeName))
@@ -86,11 +89,17 @@ class CodegenSymbolProcessor(
                     .addParameter("decoder", Decoder::class)
                     .addCode("val value = decoder.decodeInt()\n")
                     .addCode("return %T.entries.firstOrNull { it.value == value }\n", enumTypeName)
-                    .addCode(
-                        "   ?: throw %T(%S)",
-                        SerializationException::class,
-                        "Unknown $enumName value '\$value'"
-                    )
+                    .apply {
+                        if (hasUnknownEntry) {
+                            addCode("   ?: %T.UNKNOWN", enumTypeName)
+                        } else {
+                            addCode(
+                                "   ?: throw %T(%S)",
+                                SerializationException::class,
+                                "Unknown $enumName value '\$value'"
+                            )
+                        }
+                    }
                     .build()
             )
             .addFunction(
@@ -126,13 +135,13 @@ class CodegenSymbolProcessor(
                         indent()
                         classDeclaration.getDeclaredProperties().forEach { property ->
                             val propName = property.simpleName.asString()
-                            val propSerializer = property.annotations.map { annotation ->
+                            val propSerializer = property.annotations.firstNotNullOfOrNull { annotation ->
                                 if (annotation.shortName.asString() == "Serializable") {
                                     annotation.arguments.first().value as? KSType
                                 } else {
                                     null
                                 }
-                            }.firstOrNull()
+                            }
                             if (propSerializer == null) {
                                 add("%S -> serializer<%T>()\n", propName, property.type.toTypeName())
                             } else {

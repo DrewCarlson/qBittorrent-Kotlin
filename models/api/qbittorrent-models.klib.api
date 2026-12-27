@@ -9,6 +9,7 @@
 final enum class qbittorrent.models.preferences/BittorrentProtocol : kotlin/Enum<qbittorrent.models.preferences/BittorrentProtocol> { // qbittorrent.models.preferences/BittorrentProtocol|null[0]
     enum entry TCP // qbittorrent.models.preferences/BittorrentProtocol.TCP|null[0]
     enum entry TCP_AND_UTP // qbittorrent.models.preferences/BittorrentProtocol.TCP_AND_UTP|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/BittorrentProtocol.UNKNOWN|null[0]
     enum entry UTP // qbittorrent.models.preferences/BittorrentProtocol.UTP|null[0]
 
     final val entries // qbittorrent.models.preferences/BittorrentProtocol.entries|#static{}entries[0]
@@ -23,6 +24,8 @@ final enum class qbittorrent.models.preferences/BittorrentProtocol : kotlin/Enum
 final enum class qbittorrent.models.preferences/DyndnsService : kotlin/Enum<qbittorrent.models.preferences/DyndnsService> { // qbittorrent.models.preferences/DyndnsService|null[0]
     enum entry DyDNS // qbittorrent.models.preferences/DyndnsService.DyDNS|null[0]
     enum entry NOIP // qbittorrent.models.preferences/DyndnsService.NOIP|null[0]
+    enum entry NONE // qbittorrent.models.preferences/DyndnsService.NONE|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/DyndnsService.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/DyndnsService.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/DyndnsService> // qbittorrent.models.preferences/DyndnsService.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -34,8 +37,11 @@ final enum class qbittorrent.models.preferences/DyndnsService : kotlin/Enum<qbit
 }
 
 final enum class qbittorrent.models.preferences/MaxRatioAction : kotlin/Enum<qbittorrent.models.preferences/MaxRatioAction> { // qbittorrent.models.preferences/MaxRatioAction|null[0]
+    enum entry ENABLE_SUPER_SEEDING // qbittorrent.models.preferences/MaxRatioAction.ENABLE_SUPER_SEEDING|null[0]
     enum entry PAUSE_TORRENT // qbittorrent.models.preferences/MaxRatioAction.PAUSE_TORRENT|null[0]
     enum entry REMOVE_TORRENT // qbittorrent.models.preferences/MaxRatioAction.REMOVE_TORRENT|null[0]
+    enum entry REMOVE_TORRENT_AND_FILES // qbittorrent.models.preferences/MaxRatioAction.REMOVE_TORRENT_AND_FILES|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/MaxRatioAction.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/MaxRatioAction.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/MaxRatioAction> // qbittorrent.models.preferences/MaxRatioAction.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -51,6 +57,7 @@ final enum class qbittorrent.models.preferences/ProxyType : kotlin/Enum<qbittorr
     enum entry NONE // qbittorrent.models.preferences/ProxyType.NONE|null[0]
     enum entry SOCKS4 // qbittorrent.models.preferences/ProxyType.SOCKS4|null[0]
     enum entry SOCKS5 // qbittorrent.models.preferences/ProxyType.SOCKS5|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/ProxyType.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/ProxyType.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/ProxyType> // qbittorrent.models.preferences/ProxyType.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -74,6 +81,7 @@ final enum class qbittorrent.models.preferences/SchedulerDays : kotlin/Enum<qbit
     enum entry SUNDAY // qbittorrent.models.preferences/SchedulerDays.SUNDAY|null[0]
     enum entry THURSDAY // qbittorrent.models.preferences/SchedulerDays.THURSDAY|null[0]
     enum entry TUESDAY // qbittorrent.models.preferences/SchedulerDays.TUESDAY|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/SchedulerDays.UNKNOWN|null[0]
     enum entry WEDNESDAY // qbittorrent.models.preferences/SchedulerDays.WEDNESDAY|null[0]
 
     final val entries // qbittorrent.models.preferences/SchedulerDays.entries|#static{}entries[0]
@@ -89,6 +97,7 @@ final enum class qbittorrent.models.preferences/TorrentEncryption : kotlin/Enum<
     enum entry FORCE_ENCRYPTION_OFF // qbittorrent.models.preferences/TorrentEncryption.FORCE_ENCRYPTION_OFF|null[0]
     enum entry FORCE_ENCRYPTION_ON // qbittorrent.models.preferences/TorrentEncryption.FORCE_ENCRYPTION_ON|null[0]
     enum entry PREFER_ENCRYPTION // qbittorrent.models.preferences/TorrentEncryption.PREFER_ENCRYPTION|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/TorrentEncryption.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/TorrentEncryption.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/TorrentEncryption> // qbittorrent.models.preferences/TorrentEncryption.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -103,6 +112,7 @@ final enum class qbittorrent.models.preferences/UploadChokingAlgorithm : kotlin/
     enum entry ANTI_LEECH // qbittorrent.models.preferences/UploadChokingAlgorithm.ANTI_LEECH|null[0]
     enum entry FASTEST_UPLOAD // qbittorrent.models.preferences/UploadChokingAlgorithm.FASTEST_UPLOAD|null[0]
     enum entry ROUND_ROBIN // qbittorrent.models.preferences/UploadChokingAlgorithm.ROUND_ROBIN|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/UploadChokingAlgorithm.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/UploadChokingAlgorithm.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/UploadChokingAlgorithm> // qbittorrent.models.preferences/UploadChokingAlgorithm.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -115,6 +125,7 @@ final enum class qbittorrent.models.preferences/UploadChokingAlgorithm : kotlin/
 
 final enum class qbittorrent.models.preferences/UploadSlotsBehavior : kotlin/Enum<qbittorrent.models.preferences/UploadSlotsBehavior> { // qbittorrent.models.preferences/UploadSlotsBehavior|null[0]
     enum entry FIXED_SLOTS // qbittorrent.models.preferences/UploadSlotsBehavior.FIXED_SLOTS|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/UploadSlotsBehavior.UNKNOWN|null[0]
     enum entry UPLOAD_RATE_BASED // qbittorrent.models.preferences/UploadSlotsBehavior.UPLOAD_RATE_BASED|null[0]
 
     final val entries // qbittorrent.models.preferences/UploadSlotsBehavior.entries|#static{}entries[0]
@@ -129,6 +140,7 @@ final enum class qbittorrent.models.preferences/UploadSlotsBehavior : kotlin/Enu
 final enum class qbittorrent.models.preferences/UtpTcpMixedMode : kotlin/Enum<qbittorrent.models.preferences/UtpTcpMixedMode> { // qbittorrent.models.preferences/UtpTcpMixedMode|null[0]
     enum entry PEER_PROPORTIONAL // qbittorrent.models.preferences/UtpTcpMixedMode.PEER_PROPORTIONAL|null[0]
     enum entry PREFER_TCP // qbittorrent.models.preferences/UtpTcpMixedMode.PREFER_TCP|null[0]
+    enum entry UNKNOWN // qbittorrent.models.preferences/UtpTcpMixedMode.UNKNOWN|null[0]
 
     final val entries // qbittorrent.models.preferences/UtpTcpMixedMode.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models.preferences/UtpTcpMixedMode> // qbittorrent.models.preferences/UtpTcpMixedMode.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -156,6 +168,25 @@ final enum class qbittorrent.models/ConnectionStatus : kotlin/Enum<qbittorrent.m
     }
 }
 
+final enum class qbittorrent.models/ContentLayout : kotlin/Enum<qbittorrent.models/ContentLayout> { // qbittorrent.models/ContentLayout|null[0]
+    enum entry NO_SUBFOLDER // qbittorrent.models/ContentLayout.NO_SUBFOLDER|null[0]
+    enum entry ORIGINAL // qbittorrent.models/ContentLayout.ORIGINAL|null[0]
+    enum entry SUBFOLDER // qbittorrent.models/ContentLayout.SUBFOLDER|null[0]
+
+    final val entries // qbittorrent.models/ContentLayout.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/ContentLayout> // qbittorrent.models/ContentLayout.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // qbittorrent.models/ContentLayout.value|{}value[0]
+        final fun <get-value>(): kotlin/String // qbittorrent.models/ContentLayout.value.<get-value>|<get-value>(){}[0]
+
+    final fun valueOf(kotlin/String): qbittorrent.models/ContentLayout // qbittorrent.models/ContentLayout.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<qbittorrent.models/ContentLayout> // qbittorrent.models/ContentLayout.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // qbittorrent.models/ContentLayout.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<qbittorrent.models/ContentLayout> // qbittorrent.models/ContentLayout.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // qbittorrent.models/ContentLayout.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
 final enum class qbittorrent.models/PieceState : kotlin/Enum<qbittorrent.models/PieceState> { // qbittorrent.models/PieceState|null[0]
     enum entry DONE // qbittorrent.models/PieceState.DONE|null[0]
     enum entry DOWNLOADING // qbittorrent.models/PieceState.DOWNLOADING|null[0]
@@ -163,22 +194,89 @@ final enum class qbittorrent.models/PieceState : kotlin/Enum<qbittorrent.models/
 
     final val entries // qbittorrent.models/PieceState.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/PieceState> // qbittorrent.models/PieceState.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // qbittorrent.models/PieceState.value|{}value[0]
+        final fun <get-value>(): kotlin/Int // qbittorrent.models/PieceState.value.<get-value>|<get-value>(){}[0]
 
     final fun valueOf(kotlin/String): qbittorrent.models/PieceState // qbittorrent.models/PieceState.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<qbittorrent.models/PieceState> // qbittorrent.models/PieceState.values|values#static(){}[0]
 }
 
+final enum class qbittorrent.models/ShareLimitAction : kotlin/Enum<qbittorrent.models/ShareLimitAction> { // qbittorrent.models/ShareLimitAction|null[0]
+    enum entry DEFAULT // qbittorrent.models/ShareLimitAction.DEFAULT|null[0]
+    enum entry ENABLE_SUPER_SEEDING // qbittorrent.models/ShareLimitAction.ENABLE_SUPER_SEEDING|null[0]
+    enum entry REMOVE // qbittorrent.models/ShareLimitAction.REMOVE|null[0]
+    enum entry REMOVE_WITH_CONTENT // qbittorrent.models/ShareLimitAction.REMOVE_WITH_CONTENT|null[0]
+    enum entry STOP // qbittorrent.models/ShareLimitAction.STOP|null[0]
+
+    final val entries // qbittorrent.models/ShareLimitAction.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/ShareLimitAction> // qbittorrent.models/ShareLimitAction.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // qbittorrent.models/ShareLimitAction.value|{}value[0]
+        final fun <get-value>(): kotlin/String // qbittorrent.models/ShareLimitAction.value.<get-value>|<get-value>(){}[0]
+
+    final fun valueOf(kotlin/String): qbittorrent.models/ShareLimitAction // qbittorrent.models/ShareLimitAction.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<qbittorrent.models/ShareLimitAction> // qbittorrent.models/ShareLimitAction.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // qbittorrent.models/ShareLimitAction.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<qbittorrent.models/ShareLimitAction> // qbittorrent.models/ShareLimitAction.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // qbittorrent.models/ShareLimitAction.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final enum class qbittorrent.models/ShareLimitsMode : kotlin/Enum<qbittorrent.models/ShareLimitsMode> { // qbittorrent.models/ShareLimitsMode|null[0]
+    enum entry DEFAULT // qbittorrent.models/ShareLimitsMode.DEFAULT|null[0]
+    enum entry MATCH_ALL // qbittorrent.models/ShareLimitsMode.MATCH_ALL|null[0]
+    enum entry MATCH_ANY // qbittorrent.models/ShareLimitsMode.MATCH_ANY|null[0]
+
+    final val entries // qbittorrent.models/ShareLimitsMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/ShareLimitsMode> // qbittorrent.models/ShareLimitsMode.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // qbittorrent.models/ShareLimitsMode.value|{}value[0]
+        final fun <get-value>(): kotlin/String // qbittorrent.models/ShareLimitsMode.value.<get-value>|<get-value>(){}[0]
+
+    final fun valueOf(kotlin/String): qbittorrent.models/ShareLimitsMode // qbittorrent.models/ShareLimitsMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<qbittorrent.models/ShareLimitsMode> // qbittorrent.models/ShareLimitsMode.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // qbittorrent.models/ShareLimitsMode.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<qbittorrent.models/ShareLimitsMode> // qbittorrent.models/ShareLimitsMode.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // qbittorrent.models/ShareLimitsMode.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final enum class qbittorrent.models/StopCondition : kotlin/Enum<qbittorrent.models/StopCondition> { // qbittorrent.models/StopCondition|null[0]
+    enum entry FILES_CHECKED // qbittorrent.models/StopCondition.FILES_CHECKED|null[0]
+    enum entry METADATA_RECEIVED // qbittorrent.models/StopCondition.METADATA_RECEIVED|null[0]
+    enum entry NONE // qbittorrent.models/StopCondition.NONE|null[0]
+
+    final val entries // qbittorrent.models/StopCondition.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/StopCondition> // qbittorrent.models/StopCondition.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val value // qbittorrent.models/StopCondition.value|{}value[0]
+        final fun <get-value>(): kotlin/String // qbittorrent.models/StopCondition.value.<get-value>|<get-value>(){}[0]
+
+    final fun valueOf(kotlin/String): qbittorrent.models/StopCondition // qbittorrent.models/StopCondition.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<qbittorrent.models/StopCondition> // qbittorrent.models/StopCondition.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // qbittorrent.models/StopCondition.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<qbittorrent.models/StopCondition> // qbittorrent.models/StopCondition.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // qbittorrent.models/StopCondition.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
 final enum class qbittorrent.models/TorrentFilter : kotlin/Enum<qbittorrent.models/TorrentFilter> { // qbittorrent.models/TorrentFilter|null[0]
     enum entry ACTIVE // qbittorrent.models/TorrentFilter.ACTIVE|null[0]
     enum entry ALL // qbittorrent.models/TorrentFilter.ALL|null[0]
+    enum entry CHECKING // qbittorrent.models/TorrentFilter.CHECKING|null[0]
     enum entry COMPLETED // qbittorrent.models/TorrentFilter.COMPLETED|null[0]
     enum entry DOWNLOADING // qbittorrent.models/TorrentFilter.DOWNLOADING|null[0]
+    enum entry ERRORED // qbittorrent.models/TorrentFilter.ERRORED|null[0]
     enum entry INACTIVE // qbittorrent.models/TorrentFilter.INACTIVE|null[0]
+    enum entry MOVING // qbittorrent.models/TorrentFilter.MOVING|null[0]
     enum entry PAUSED // qbittorrent.models/TorrentFilter.PAUSED|null[0]
     enum entry RESUMED // qbittorrent.models/TorrentFilter.RESUMED|null[0]
+    enum entry RUNNING // qbittorrent.models/TorrentFilter.RUNNING|null[0]
+    enum entry SEEDING // qbittorrent.models/TorrentFilter.SEEDING|null[0]
     enum entry STALLED // qbittorrent.models/TorrentFilter.STALLED|null[0]
     enum entry STALLED_DOWNLOADING // qbittorrent.models/TorrentFilter.STALLED_DOWNLOADING|null[0]
     enum entry STALLED_UPLOADING // qbittorrent.models/TorrentFilter.STALLED_UPLOADING|null[0]
+    enum entry STOPPED // qbittorrent.models/TorrentFilter.STOPPED|null[0]
 
     final val entries // qbittorrent.models/TorrentFilter.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/TorrentFilter> // qbittorrent.models/TorrentFilter.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -191,6 +289,9 @@ final enum class qbittorrent.models/TrackerStatus : kotlin/Enum<qbittorrent.mode
     enum entry DISABLED // qbittorrent.models/TrackerStatus.DISABLED|null[0]
     enum entry NOT_CONTACTED // qbittorrent.models/TrackerStatus.NOT_CONTACTED|null[0]
     enum entry NOT_WORKING // qbittorrent.models/TrackerStatus.NOT_WORKING|null[0]
+    enum entry TRACKER_ERROR // qbittorrent.models/TrackerStatus.TRACKER_ERROR|null[0]
+    enum entry UNKNOWN // qbittorrent.models/TrackerStatus.UNKNOWN|null[0]
+    enum entry UNREACHABLE // qbittorrent.models/TrackerStatus.UNREACHABLE|null[0]
     enum entry UPDATING // qbittorrent.models/TrackerStatus.UPDATING|null[0]
     enum entry WORKING // qbittorrent.models/TrackerStatus.WORKING|null[0]
 
@@ -215,21 +316,36 @@ final class qbittorrent.models/AddTorrentBody { // qbittorrent.models/AddTorrent
     final val urls // qbittorrent.models/AddTorrentBody.urls|{}urls[0]
         final fun <get-urls>(): kotlin.collections/MutableList<kotlin/String> // qbittorrent.models/AddTorrentBody.urls.<get-urls>|<get-urls>(){}[0]
 
+    final var addToTopOfQueue // qbittorrent.models/AddTorrentBody.addToTopOfQueue|{}addToTopOfQueue[0]
+        final fun <get-addToTopOfQueue>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.addToTopOfQueue.<get-addToTopOfQueue>|<get-addToTopOfQueue>(){}[0]
+        final fun <set-addToTopOfQueue>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.addToTopOfQueue.<set-addToTopOfQueue>|<set-addToTopOfQueue>(kotlin.Boolean?){}[0]
     final var autoTMM // qbittorrent.models/AddTorrentBody.autoTMM|{}autoTMM[0]
         final fun <get-autoTMM>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.autoTMM.<get-autoTMM>|<get-autoTMM>(){}[0]
         final fun <set-autoTMM>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.autoTMM.<set-autoTMM>|<set-autoTMM>(kotlin.Boolean?){}[0]
     final var category // qbittorrent.models/AddTorrentBody.category|{}category[0]
         final fun <get-category>(): kotlin/String? // qbittorrent.models/AddTorrentBody.category.<get-category>|<get-category>(){}[0]
         final fun <set-category>(kotlin/String?) // qbittorrent.models/AddTorrentBody.category.<set-category>|<set-category>(kotlin.String?){}[0]
+    final var contentLayout // qbittorrent.models/AddTorrentBody.contentLayout|{}contentLayout[0]
+        final fun <get-contentLayout>(): qbittorrent.models/ContentLayout? // qbittorrent.models/AddTorrentBody.contentLayout.<get-contentLayout>|<get-contentLayout>(){}[0]
+        final fun <set-contentLayout>(qbittorrent.models/ContentLayout?) // qbittorrent.models/AddTorrentBody.contentLayout.<set-contentLayout>|<set-contentLayout>(qbittorrent.models.ContentLayout?){}[0]
     final var cookie // qbittorrent.models/AddTorrentBody.cookie|{}cookie[0]
         final fun <get-cookie>(): kotlin/String? // qbittorrent.models/AddTorrentBody.cookie.<get-cookie>|<get-cookie>(){}[0]
         final fun <set-cookie>(kotlin/String?) // qbittorrent.models/AddTorrentBody.cookie.<set-cookie>|<set-cookie>(kotlin.String?){}[0]
     final var dlLimit // qbittorrent.models/AddTorrentBody.dlLimit|{}dlLimit[0]
         final fun <get-dlLimit>(): kotlin/Long? // qbittorrent.models/AddTorrentBody.dlLimit.<get-dlLimit>|<get-dlLimit>(){}[0]
         final fun <set-dlLimit>(kotlin/Long?) // qbittorrent.models/AddTorrentBody.dlLimit.<set-dlLimit>|<set-dlLimit>(kotlin.Long?){}[0]
+    final var downloadPath // qbittorrent.models/AddTorrentBody.downloadPath|{}downloadPath[0]
+        final fun <get-downloadPath>(): kotlin/String? // qbittorrent.models/AddTorrentBody.downloadPath.<get-downloadPath>|<get-downloadPath>(){}[0]
+        final fun <set-downloadPath>(kotlin/String?) // qbittorrent.models/AddTorrentBody.downloadPath.<set-downloadPath>|<set-downloadPath>(kotlin.String?){}[0]
     final var firstLastPiecePriority // qbittorrent.models/AddTorrentBody.firstLastPiecePriority|{}firstLastPiecePriority[0]
         final fun <get-firstLastPiecePriority>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.firstLastPiecePriority.<get-firstLastPiecePriority>|<get-firstLastPiecePriority>(){}[0]
         final fun <set-firstLastPiecePriority>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.firstLastPiecePriority.<set-firstLastPiecePriority>|<set-firstLastPiecePriority>(kotlin.Boolean?){}[0]
+    final var forced // qbittorrent.models/AddTorrentBody.forced|{}forced[0]
+        final fun <get-forced>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.forced.<get-forced>|<get-forced>(){}[0]
+        final fun <set-forced>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.forced.<set-forced>|<set-forced>(kotlin.Boolean?){}[0]
+    final var inactiveSeedingTimeLimit // qbittorrent.models/AddTorrentBody.inactiveSeedingTimeLimit|{}inactiveSeedingTimeLimit[0]
+        final fun <get-inactiveSeedingTimeLimit>(): kotlin.time/Duration? // qbittorrent.models/AddTorrentBody.inactiveSeedingTimeLimit.<get-inactiveSeedingTimeLimit>|<get-inactiveSeedingTimeLimit>(){}[0]
+        final fun <set-inactiveSeedingTimeLimit>(kotlin.time/Duration?) // qbittorrent.models/AddTorrentBody.inactiveSeedingTimeLimit.<set-inactiveSeedingTimeLimit>|<set-inactiveSeedingTimeLimit>(kotlin.time.Duration?){}[0]
     final var paused // qbittorrent.models/AddTorrentBody.paused|{}paused[0]
         final fun <get-paused>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.paused.<get-paused>|<get-paused>(){}[0]
         final fun <set-paused>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.paused.<set-paused>|<set-paused>(kotlin.Boolean?){}[0]
@@ -251,12 +367,58 @@ final class qbittorrent.models/AddTorrentBody { // qbittorrent.models/AddTorrent
     final var sequentialDownload // qbittorrent.models/AddTorrentBody.sequentialDownload|{}sequentialDownload[0]
         final fun <get-sequentialDownload>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.sequentialDownload.<get-sequentialDownload>|<get-sequentialDownload>(){}[0]
         final fun <set-sequentialDownload>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.sequentialDownload.<set-sequentialDownload>|<set-sequentialDownload>(kotlin.Boolean?){}[0]
+    final var shareLimitAction // qbittorrent.models/AddTorrentBody.shareLimitAction|{}shareLimitAction[0]
+        final fun <get-shareLimitAction>(): qbittorrent.models/ShareLimitAction? // qbittorrent.models/AddTorrentBody.shareLimitAction.<get-shareLimitAction>|<get-shareLimitAction>(){}[0]
+        final fun <set-shareLimitAction>(qbittorrent.models/ShareLimitAction?) // qbittorrent.models/AddTorrentBody.shareLimitAction.<set-shareLimitAction>|<set-shareLimitAction>(qbittorrent.models.ShareLimitAction?){}[0]
+    final var shareLimitsMode // qbittorrent.models/AddTorrentBody.shareLimitsMode|{}shareLimitsMode[0]
+        final fun <get-shareLimitsMode>(): qbittorrent.models/ShareLimitsMode? // qbittorrent.models/AddTorrentBody.shareLimitsMode.<get-shareLimitsMode>|<get-shareLimitsMode>(){}[0]
+        final fun <set-shareLimitsMode>(qbittorrent.models/ShareLimitsMode?) // qbittorrent.models/AddTorrentBody.shareLimitsMode.<set-shareLimitsMode>|<set-shareLimitsMode>(qbittorrent.models.ShareLimitsMode?){}[0]
     final var skipChecking // qbittorrent.models/AddTorrentBody.skipChecking|{}skipChecking[0]
         final fun <get-skipChecking>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.skipChecking.<get-skipChecking>|<get-skipChecking>(){}[0]
         final fun <set-skipChecking>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.skipChecking.<set-skipChecking>|<set-skipChecking>(kotlin.Boolean?){}[0]
+    final var stopCondition // qbittorrent.models/AddTorrentBody.stopCondition|{}stopCondition[0]
+        final fun <get-stopCondition>(): qbittorrent.models/StopCondition? // qbittorrent.models/AddTorrentBody.stopCondition.<get-stopCondition>|<get-stopCondition>(){}[0]
+        final fun <set-stopCondition>(qbittorrent.models/StopCondition?) // qbittorrent.models/AddTorrentBody.stopCondition.<set-stopCondition>|<set-stopCondition>(qbittorrent.models.StopCondition?){}[0]
+    final var stopped // qbittorrent.models/AddTorrentBody.stopped|{}stopped[0]
+        final fun <get-stopped>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.stopped.<get-stopped>|<get-stopped>(){}[0]
+        final fun <set-stopped>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.stopped.<set-stopped>|<set-stopped>(kotlin.Boolean?){}[0]
     final var upLimit // qbittorrent.models/AddTorrentBody.upLimit|{}upLimit[0]
         final fun <get-upLimit>(): kotlin/Long? // qbittorrent.models/AddTorrentBody.upLimit.<get-upLimit>|<get-upLimit>(){}[0]
         final fun <set-upLimit>(kotlin/Long?) // qbittorrent.models/AddTorrentBody.upLimit.<set-upLimit>|<set-upLimit>(kotlin.Long?){}[0]
+    final var useDownloadPath // qbittorrent.models/AddTorrentBody.useDownloadPath|{}useDownloadPath[0]
+        final fun <get-useDownloadPath>(): kotlin/Boolean? // qbittorrent.models/AddTorrentBody.useDownloadPath.<get-useDownloadPath>|<get-useDownloadPath>(){}[0]
+        final fun <set-useDownloadPath>(kotlin/Boolean?) // qbittorrent.models/AddTorrentBody.useDownloadPath.<set-useDownloadPath>|<set-useDownloadPath>(kotlin.Boolean?){}[0]
+}
+
+final class qbittorrent.models/AddTorrentResult { // qbittorrent.models/AddTorrentResult|null[0]
+    constructor <init>(qbittorrent.models/AddTorrentResult.Status, kotlin.collections/List<kotlin/String> = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Int? = ...) // qbittorrent.models/AddTorrentResult.<init>|<init>(qbittorrent.models.AddTorrentResult.Status;kotlin.collections.List<kotlin.String>;kotlin.Int?;kotlin.Int?;kotlin.Int?){}[0]
+
+    final val addedCount // qbittorrent.models/AddTorrentResult.addedCount|{}addedCount[0]
+        final fun <get-addedCount>(): kotlin/Int? // qbittorrent.models/AddTorrentResult.addedCount.<get-addedCount>|<get-addedCount>(){}[0]
+    final val addedIds // qbittorrent.models/AddTorrentResult.addedIds|{}addedIds[0]
+        final fun <get-addedIds>(): kotlin.collections/List<kotlin/String> // qbittorrent.models/AddTorrentResult.addedIds.<get-addedIds>|<get-addedIds>(){}[0]
+    final val pendingCount // qbittorrent.models/AddTorrentResult.pendingCount|{}pendingCount[0]
+        final fun <get-pendingCount>(): kotlin/Int? // qbittorrent.models/AddTorrentResult.pendingCount.<get-pendingCount>|<get-pendingCount>(){}[0]
+    final val refusedCount // qbittorrent.models/AddTorrentResult.refusedCount|{}refusedCount[0]
+        final fun <get-refusedCount>(): kotlin/Int? // qbittorrent.models/AddTorrentResult.refusedCount.<get-refusedCount>|<get-refusedCount>(){}[0]
+    final val status // qbittorrent.models/AddTorrentResult.status|{}status[0]
+        final fun <get-status>(): qbittorrent.models/AddTorrentResult.Status // qbittorrent.models/AddTorrentResult.status.<get-status>|<get-status>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // qbittorrent.models/AddTorrentResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // qbittorrent.models/AddTorrentResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // qbittorrent.models/AddTorrentResult.toString|toString(){}[0]
+
+    final enum class Status : kotlin/Enum<qbittorrent.models/AddTorrentResult.Status> { // qbittorrent.models/AddTorrentResult.Status|null[0]
+        enum entry ADDED // qbittorrent.models/AddTorrentResult.Status.ADDED|null[0]
+        enum entry PENDING // qbittorrent.models/AddTorrentResult.Status.PENDING|null[0]
+        enum entry REFUSED // qbittorrent.models/AddTorrentResult.Status.REFUSED|null[0]
+
+        final val entries // qbittorrent.models/AddTorrentResult.Status.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<qbittorrent.models/AddTorrentResult.Status> // qbittorrent.models/AddTorrentResult.Status.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): qbittorrent.models/AddTorrentResult.Status // qbittorrent.models/AddTorrentResult.Status.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<qbittorrent.models/AddTorrentResult.Status> // qbittorrent.models/AddTorrentResult.Status.values|values#static(){}[0]
+    }
 }
 
 final class qbittorrent.models/BuildInfo { // qbittorrent.models/BuildInfo|null[0]
@@ -292,8 +454,10 @@ final class qbittorrent.models/BuildInfo { // qbittorrent.models/BuildInfo|null[
 }
 
 final class qbittorrent.models/Category { // qbittorrent.models/Category|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // qbittorrent.models/Category.<init>|<init>(kotlin.String;kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String? = ...) // qbittorrent.models/Category.<init>|<init>(kotlin.String;kotlin.String;kotlin.String?){}[0]
 
+    final val downloadPath // qbittorrent.models/Category.downloadPath|{}downloadPath[0]
+        final fun <get-downloadPath>(): kotlin/String? // qbittorrent.models/Category.downloadPath.<get-downloadPath>|<get-downloadPath>(){}[0]
     final val name // qbittorrent.models/Category.name|{}name[0]
         final fun <get-name>(): kotlin/String // qbittorrent.models/Category.name.<get-name>|<get-name>(){}[0]
     final val savePath // qbittorrent.models/Category.savePath|{}savePath[0]
@@ -477,8 +641,10 @@ final class qbittorrent.models/PeerLog { // qbittorrent.models/PeerLog|null[0]
 }
 
 final class qbittorrent.models/QBittorrentPrefs { // qbittorrent.models/QBittorrentPrefs|null[0]
-    constructor <init>(kotlin/String, kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/String, kotlin.collections/List<qbittorrent.models.preferences/ScanDir>, kotlin/String, kotlin/String, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/String, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Float, qbittorrent.models.preferences/MaxRatioAction, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, qbittorrent.models.preferences/BittorrentProtocol, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, qbittorrent.models.preferences/SchedulerDays, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, qbittorrent.models.preferences/TorrentEncryption, kotlin/Boolean, qbittorrent.models.preferences/ProxyType, kotlin/String, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/Boolean? = ..., kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/String, kotlin/Int, kotlin/Boolean, kotlin/String, kotlin/String? = ..., kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/Boolean, qbittorrent.models.preferences/DyndnsService, kotlin/String, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin/Int, kotlin/String, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin.collections/List<kotlin/String>, kotlin/Int, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean? = ..., kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, qbittorrent.models.preferences/UploadChokingAlgorithm, qbittorrent.models.preferences/UploadSlotsBehavior, kotlin/Int, qbittorrent.models.preferences/UtpTcpMixedMode) // qbittorrent.models/QBittorrentPrefs.<init>|<init>(kotlin.String;kotlin.Boolean?;kotlin.Boolean?;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.collections.List<qbittorrent.models.preferences.ScanDir>;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Float;qbittorrent.models.preferences.MaxRatioAction;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;qbittorrent.models.preferences.BittorrentProtocol;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;qbittorrent.models.preferences.SchedulerDays;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;qbittorrent.models.preferences.TorrentEncryption;kotlin.Boolean;qbittorrent.models.preferences.ProxyType;kotlin.String;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean?;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.String;kotlin.Int;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean;qbittorrent.models.preferences.DyndnsService;kotlin.String;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.collections.List<kotlin.String>;kotlin.Int;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean?;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;qbittorrent.models.preferences.UploadChokingAlgorithm;qbittorrent.models.preferences.UploadSlotsBehavior;kotlin.Int;qbittorrent.models.preferences.UtpTcpMixedMode){}[0]
+    constructor <init>(kotlin/String, kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/String, kotlin.collections/List<qbittorrent.models.preferences/ScanDir>, kotlin/String = ..., kotlin/String = ..., kotlin/Boolean, kotlin/String, kotlin/String, kotlin/String, kotlin/Boolean = ..., kotlin/Boolean, kotlin/String, kotlin/String = ..., kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Float, qbittorrent.models.preferences/MaxRatioAction, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, qbittorrent.models.preferences/BittorrentProtocol, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, qbittorrent.models.preferences/SchedulerDays, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, qbittorrent.models.preferences/TorrentEncryption, kotlin/Boolean, qbittorrent.models.preferences/ProxyType, kotlin/String, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/String = ..., kotlin/Boolean? = ..., kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/String, kotlin/Int, kotlin/Boolean, kotlin/String, kotlin/String? = ..., kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/Boolean, qbittorrent.models.preferences/DyndnsService, kotlin/String, kotlin/String = ..., kotlin/String, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Boolean, kotlin/Int, kotlin/String, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin.collections/List<kotlin/String>, kotlin/Int, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean? = ..., kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, qbittorrent.models.preferences/UploadChokingAlgorithm, qbittorrent.models.preferences/UploadSlotsBehavior, kotlin/Int, qbittorrent.models.preferences/UtpTcpMixedMode, kotlin/Boolean? = ..., qbittorrent.models/ContentLayout? = ..., qbittorrent.models/StopCondition? = ..., kotlin/Boolean? = ..., kotlin/Int? = ..., qbittorrent.models/ShareLimitsMode? = ...) // qbittorrent.models/QBittorrentPrefs.<init>|<init>(kotlin.String;kotlin.Boolean?;kotlin.Boolean?;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.collections.List<qbittorrent.models.preferences.ScanDir>;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Float;qbittorrent.models.preferences.MaxRatioAction;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;qbittorrent.models.preferences.BittorrentProtocol;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;qbittorrent.models.preferences.SchedulerDays;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;qbittorrent.models.preferences.TorrentEncryption;kotlin.Boolean;qbittorrent.models.preferences.ProxyType;kotlin.String;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean?;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.String;kotlin.Int;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Boolean;qbittorrent.models.preferences.DyndnsService;kotlin.String;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.collections.List<kotlin.String>;kotlin.Int;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean?;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;qbittorrent.models.preferences.UploadChokingAlgorithm;qbittorrent.models.preferences.UploadSlotsBehavior;kotlin.Int;qbittorrent.models.preferences.UtpTcpMixedMode;kotlin.Boolean?;qbittorrent.models.ContentLayout?;qbittorrent.models.StopCondition?;kotlin.Boolean?;kotlin.Int?;qbittorrent.models.ShareLimitsMode?){}[0]
 
+    final val addStoppedEnabled // qbittorrent.models/QBittorrentPrefs.addStoppedEnabled|{}addStoppedEnabled[0]
+        final fun <get-addStoppedEnabled>(): kotlin/Boolean? // qbittorrent.models/QBittorrentPrefs.addStoppedEnabled.<get-addStoppedEnabled>|<get-addStoppedEnabled>(){}[0]
     final val addTrackers // qbittorrent.models/QBittorrentPrefs.addTrackers|{}addTrackers[0]
         final fun <get-addTrackers>(): kotlin.collections/List<kotlin/String> // qbittorrent.models/QBittorrentPrefs.addTrackers.<get-addTrackers>|<get-addTrackers>(){}[0]
     final val addTrackersEnabled // qbittorrent.models/QBittorrentPrefs.addTrackersEnabled|{}addTrackersEnabled[0]
@@ -617,6 +783,10 @@ final class qbittorrent.models/QBittorrentPrefs { // qbittorrent.models/QBittorr
         final fun <get-maxConnections>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.maxConnections.<get-maxConnections>|<get-maxConnections>(){}[0]
     final val maxConnectionsPerTorrent // qbittorrent.models/QBittorrentPrefs.maxConnectionsPerTorrent|{}maxConnectionsPerTorrent[0]
         final fun <get-maxConnectionsPerTorrent>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.maxConnectionsPerTorrent.<get-maxConnectionsPerTorrent>|<get-maxConnectionsPerTorrent>(){}[0]
+    final val maxInactiveSeedingTime // qbittorrent.models/QBittorrentPrefs.maxInactiveSeedingTime|{}maxInactiveSeedingTime[0]
+        final fun <get-maxInactiveSeedingTime>(): kotlin/Int? // qbittorrent.models/QBittorrentPrefs.maxInactiveSeedingTime.<get-maxInactiveSeedingTime>|<get-maxInactiveSeedingTime>(){}[0]
+    final val maxInactiveSeedingTimeEnabled // qbittorrent.models/QBittorrentPrefs.maxInactiveSeedingTimeEnabled|{}maxInactiveSeedingTimeEnabled[0]
+        final fun <get-maxInactiveSeedingTimeEnabled>(): kotlin/Boolean? // qbittorrent.models/QBittorrentPrefs.maxInactiveSeedingTimeEnabled.<get-maxInactiveSeedingTimeEnabled>|<get-maxInactiveSeedingTimeEnabled>(){}[0]
     final val maxRatio // qbittorrent.models/QBittorrentPrefs.maxRatio|{}maxRatio[0]
         final fun <get-maxRatio>(): kotlin/Float // qbittorrent.models/QBittorrentPrefs.maxRatio.<get-maxRatio>|<get-maxRatio>(){}[0]
     final val maxRatioAction // qbittorrent.models/QBittorrentPrefs.maxRatioAction|{}maxRatioAction[0]
@@ -701,6 +871,8 @@ final class qbittorrent.models/QBittorrentPrefs { // qbittorrent.models/QBittorr
         final fun <get-sendBufferWatermark>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.sendBufferWatermark.<get-sendBufferWatermark>|<get-sendBufferWatermark>(){}[0]
     final val sendBufferWatermarkFactor // qbittorrent.models/QBittorrentPrefs.sendBufferWatermarkFactor|{}sendBufferWatermarkFactor[0]
         final fun <get-sendBufferWatermarkFactor>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.sendBufferWatermarkFactor.<get-sendBufferWatermarkFactor>|<get-sendBufferWatermarkFactor>(){}[0]
+    final val shareLimitsMode // qbittorrent.models/QBittorrentPrefs.shareLimitsMode|{}shareLimitsMode[0]
+        final fun <get-shareLimitsMode>(): qbittorrent.models/ShareLimitsMode? // qbittorrent.models/QBittorrentPrefs.shareLimitsMode.<get-shareLimitsMode>|<get-shareLimitsMode>(){}[0]
     final val slowTorrentDlRateThreshold // qbittorrent.models/QBittorrentPrefs.slowTorrentDlRateThreshold|{}slowTorrentDlRateThreshold[0]
         final fun <get-slowTorrentDlRateThreshold>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.slowTorrentDlRateThreshold.<get-slowTorrentDlRateThreshold>|<get-slowTorrentDlRateThreshold>(){}[0]
     final val slowTorrentInactiveTimer // qbittorrent.models/QBittorrentPrefs.slowTorrentInactiveTimer|{}slowTorrentInactiveTimer[0]
@@ -719,6 +891,10 @@ final class qbittorrent.models/QBittorrentPrefs { // qbittorrent.models/QBittorr
         final fun <get-tempPathEnabled>(): kotlin/Boolean // qbittorrent.models/QBittorrentPrefs.tempPathEnabled.<get-tempPathEnabled>|<get-tempPathEnabled>(){}[0]
     final val torrentChangedTmmEnabled // qbittorrent.models/QBittorrentPrefs.torrentChangedTmmEnabled|{}torrentChangedTmmEnabled[0]
         final fun <get-torrentChangedTmmEnabled>(): kotlin/Boolean // qbittorrent.models/QBittorrentPrefs.torrentChangedTmmEnabled.<get-torrentChangedTmmEnabled>|<get-torrentChangedTmmEnabled>(){}[0]
+    final val torrentContentLayout // qbittorrent.models/QBittorrentPrefs.torrentContentLayout|{}torrentContentLayout[0]
+        final fun <get-torrentContentLayout>(): qbittorrent.models/ContentLayout? // qbittorrent.models/QBittorrentPrefs.torrentContentLayout.<get-torrentContentLayout>|<get-torrentContentLayout>(){}[0]
+    final val torrentStopCondition // qbittorrent.models/QBittorrentPrefs.torrentStopCondition|{}torrentStopCondition[0]
+        final fun <get-torrentStopCondition>(): qbittorrent.models/StopCondition? // qbittorrent.models/QBittorrentPrefs.torrentStopCondition.<get-torrentStopCondition>|<get-torrentStopCondition>(){}[0]
     final val upLimit // qbittorrent.models/QBittorrentPrefs.upLimit|{}upLimit[0]
         final fun <get-upLimit>(): kotlin/Int // qbittorrent.models/QBittorrentPrefs.upLimit.<get-upLimit>|<get-upLimit>(){}[0]
     final val uploadChokingAlgorithm // qbittorrent.models/QBittorrentPrefs.uploadChokingAlgorithm|{}uploadChokingAlgorithm[0]
@@ -791,8 +967,8 @@ final class qbittorrent.models/QBittorrentPrefs { // qbittorrent.models/QBittorr
 final class qbittorrent.models/QBittorrentPrefsBuilder { // qbittorrent.models/QBittorrentPrefsBuilder|null[0]
     constructor <init>() // qbittorrent.models/QBittorrentPrefsBuilder.<init>|<init>(){}[0]
 
-    final fun <#A1: kotlin/Any> (kotlin.reflect/KProperty1<qbittorrent.models/QBittorrentPrefs, #A1>).set(#A1?) // qbittorrent.models/QBittorrentPrefsBuilder.set|set@kotlin.reflect.KProperty1<qbittorrent.models.QBittorrentPrefs,0:0>(0:0?){0§<kotlin.Any>}[0]
-    final fun <#A1: kotlin/Any> set(kotlin.reflect/KProperty1<qbittorrent.models/QBittorrentPrefs, #A1>, #A1?) // qbittorrent.models/QBittorrentPrefsBuilder.set|set(kotlin.reflect.KProperty1<qbittorrent.models.QBittorrentPrefs,0:0>;0:0?){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> (kotlin.reflect/KProperty1<qbittorrent.models/QBittorrentPrefs, #A1?>).set(#A1?) // qbittorrent.models/QBittorrentPrefsBuilder.set|set@kotlin.reflect.KProperty1<qbittorrent.models.QBittorrentPrefs,0:0?>(0:0?){0§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any> set(kotlin.reflect/KProperty1<qbittorrent.models/QBittorrentPrefs, #A1?>, #A1?) // qbittorrent.models/QBittorrentPrefsBuilder.set|set(kotlin.reflect.KProperty1<qbittorrent.models.QBittorrentPrefs,0:0?>;0:0?){0§<kotlin.Any>}[0]
     final fun build(): kotlinx.serialization.json/JsonObject // qbittorrent.models/QBittorrentPrefsBuilder.build|build(){}[0]
 }
 
@@ -869,7 +1045,7 @@ final class qbittorrent.models/ServerState { // qbittorrent.models/ServerState|n
 }
 
 final class qbittorrent.models/Torrent { // qbittorrent.models/Torrent|null[0]
-    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Boolean, kotlin/Float, kotlin/String, kotlin/Long, kotlin/Long, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Float, kotlin/Float, kotlin/Long, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Long, kotlin/String, kotlin/Float, kotlin/Long, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Boolean, kotlin/Long, qbittorrent.models/Torrent.State, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Long) // qbittorrent.models/Torrent.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Boolean;kotlin.Float;kotlin.String;kotlin.Long;kotlin.Long;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Float;kotlin.Float;kotlin.Long;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Long;kotlin.String;kotlin.Float;kotlin.Long;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Boolean;kotlin.Long;qbittorrent.models.Torrent.State;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Boolean, kotlin/Float, kotlin/String, kotlin/Long, kotlin/Long, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Float, kotlin/Float, kotlin/Long, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Long, kotlin/String, kotlin/Float, kotlin/Long, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Float, kotlin/Float, kotlin/Float, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Boolean, kotlin/Long, qbittorrent.models/Torrent.State, kotlin/Boolean, kotlin.collections/List<kotlin/String>, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin/Boolean? = ..., kotlin/String = ..., kotlin/Long = ..., kotlin/Long = ..., qbittorrent.models/ShareLimitAction? = ..., qbittorrent.models/ShareLimitsMode? = ..., kotlin/String = ...) // qbittorrent.models/Torrent.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Boolean;kotlin.Float;kotlin.String;kotlin.Long;kotlin.Long;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Float;kotlin.Float;kotlin.Long;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Long;kotlin.String;kotlin.Float;kotlin.Long;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Float;kotlin.Float;kotlin.Float;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Boolean;kotlin.Long;qbittorrent.models.Torrent.State;kotlin.Boolean;kotlin.collections.List<kotlin.String>;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean?;kotlin.String;kotlin.Long;kotlin.Long;qbittorrent.models.ShareLimitAction?;qbittorrent.models.ShareLimitsMode?;kotlin.String){}[0]
 
     final val addedOn // qbittorrent.models/Torrent.addedOn|{}addedOn[0]
         final fun <get-addedOn>(): kotlin/Long // qbittorrent.models/Torrent.addedOn.<get-addedOn>|<get-addedOn>(){}[0]
@@ -881,6 +1057,8 @@ final class qbittorrent.models/Torrent { // qbittorrent.models/Torrent|null[0]
         final fun <get-availability>(): kotlin/Float // qbittorrent.models/Torrent.availability.<get-availability>|<get-availability>(){}[0]
     final val category // qbittorrent.models/Torrent.category|{}category[0]
         final fun <get-category>(): kotlin/String // qbittorrent.models/Torrent.category.<get-category>|<get-category>(){}[0]
+    final val comment // qbittorrent.models/Torrent.comment|{}comment[0]
+        final fun <get-comment>(): kotlin/String // qbittorrent.models/Torrent.comment.<get-comment>|<get-comment>(){}[0]
     final val completed // qbittorrent.models/Torrent.completed|{}completed[0]
         final fun <get-completed>(): kotlin/Long // qbittorrent.models/Torrent.completed.<get-completed>|<get-completed>(){}[0]
     final val completedOn // qbittorrent.models/Torrent.completedOn|{}completedOn[0]
@@ -895,24 +1073,40 @@ final class qbittorrent.models/Torrent { // qbittorrent.models/Torrent|null[0]
         final fun <get-dlLimit>(): kotlin/Long // qbittorrent.models/Torrent.dlLimit.<get-dlLimit>|<get-dlLimit>(){}[0]
     final val dlspeed // qbittorrent.models/Torrent.dlspeed|{}dlspeed[0]
         final fun <get-dlspeed>(): kotlin/Long // qbittorrent.models/Torrent.dlspeed.<get-dlspeed>|<get-dlspeed>(){}[0]
+    final val downloadPath // qbittorrent.models/Torrent.downloadPath|{}downloadPath[0]
+        final fun <get-downloadPath>(): kotlin/String // qbittorrent.models/Torrent.downloadPath.<get-downloadPath>|<get-downloadPath>(){}[0]
     final val downloaded // qbittorrent.models/Torrent.downloaded|{}downloaded[0]
         final fun <get-downloaded>(): kotlin/Float // qbittorrent.models/Torrent.downloaded.<get-downloaded>|<get-downloaded>(){}[0]
     final val downloadedSession // qbittorrent.models/Torrent.downloadedSession|{}downloadedSession[0]
         final fun <get-downloadedSession>(): kotlin/Float // qbittorrent.models/Torrent.downloadedSession.<get-downloadedSession>|<get-downloadedSession>(){}[0]
+    final val error // qbittorrent.models/Torrent.error|{}error[0]
+        final fun <get-error>(): kotlin/String // qbittorrent.models/Torrent.error.<get-error>|<get-error>(){}[0]
     final val eta // qbittorrent.models/Torrent.eta|{}eta[0]
         final fun <get-eta>(): kotlin/Long // qbittorrent.models/Torrent.eta.<get-eta>|<get-eta>(){}[0]
     final val firstLastPiecePriority // qbittorrent.models/Torrent.firstLastPiecePriority|{}firstLastPiecePriority[0]
         final fun <get-firstLastPiecePriority>(): kotlin/Boolean // qbittorrent.models/Torrent.firstLastPiecePriority.<get-firstLastPiecePriority>|<get-firstLastPiecePriority>(){}[0]
     final val forceStart // qbittorrent.models/Torrent.forceStart|{}forceStart[0]
         final fun <get-forceStart>(): kotlin/Boolean // qbittorrent.models/Torrent.forceStart.<get-forceStart>|<get-forceStart>(){}[0]
+    final val hasMetadata // qbittorrent.models/Torrent.hasMetadata|{}hasMetadata[0]
+        final fun <get-hasMetadata>(): kotlin/Boolean // qbittorrent.models/Torrent.hasMetadata.<get-hasMetadata>|<get-hasMetadata>(){}[0]
     final val hash // qbittorrent.models/Torrent.hash|{}hash[0]
         final fun <get-hash>(): kotlin/String // qbittorrent.models/Torrent.hash.<get-hash>|<get-hash>(){}[0]
+    final val inactiveSeedingTimeLimit // qbittorrent.models/Torrent.inactiveSeedingTimeLimit|{}inactiveSeedingTimeLimit[0]
+        final fun <get-inactiveSeedingTimeLimit>(): kotlin/Long // qbittorrent.models/Torrent.inactiveSeedingTimeLimit.<get-inactiveSeedingTimeLimit>|<get-inactiveSeedingTimeLimit>(){}[0]
+    final val infohashV1 // qbittorrent.models/Torrent.infohashV1|{}infohashV1[0]
+        final fun <get-infohashV1>(): kotlin/String // qbittorrent.models/Torrent.infohashV1.<get-infohashV1>|<get-infohashV1>(){}[0]
+    final val infohashV2 // qbittorrent.models/Torrent.infohashV2|{}infohashV2[0]
+        final fun <get-infohashV2>(): kotlin/String // qbittorrent.models/Torrent.infohashV2.<get-infohashV2>|<get-infohashV2>(){}[0]
+    final val isPrivate // qbittorrent.models/Torrent.isPrivate|{}isPrivate[0]
+        final fun <get-isPrivate>(): kotlin/Boolean? // qbittorrent.models/Torrent.isPrivate.<get-isPrivate>|<get-isPrivate>(){}[0]
     final val lastActivity // qbittorrent.models/Torrent.lastActivity|{}lastActivity[0]
         final fun <get-lastActivity>(): kotlin/Long // qbittorrent.models/Torrent.lastActivity.<get-lastActivity>|<get-lastActivity>(){}[0]
     final val leechersInSwarm // qbittorrent.models/Torrent.leechersInSwarm|{}leechersInSwarm[0]
         final fun <get-leechersInSwarm>(): kotlin/Int // qbittorrent.models/Torrent.leechersInSwarm.<get-leechersInSwarm>|<get-leechersInSwarm>(){}[0]
     final val magnetUri // qbittorrent.models/Torrent.magnetUri|{}magnetUri[0]
         final fun <get-magnetUri>(): kotlin/String // qbittorrent.models/Torrent.magnetUri.<get-magnetUri>|<get-magnetUri>(){}[0]
+    final val maxInactiveSeedingTime // qbittorrent.models/Torrent.maxInactiveSeedingTime|{}maxInactiveSeedingTime[0]
+        final fun <get-maxInactiveSeedingTime>(): kotlin/Long // qbittorrent.models/Torrent.maxInactiveSeedingTime.<get-maxInactiveSeedingTime>|<get-maxInactiveSeedingTime>(){}[0]
     final val maxRatio // qbittorrent.models/Torrent.maxRatio|{}maxRatio[0]
         final fun <get-maxRatio>(): kotlin/Float // qbittorrent.models/Torrent.maxRatio.<get-maxRatio>|<get-maxRatio>(){}[0]
     final val maxSeedingTime // qbittorrent.models/Torrent.maxSeedingTime|{}maxSeedingTime[0]
@@ -927,6 +1121,8 @@ final class qbittorrent.models/Torrent { // qbittorrent.models/Torrent|null[0]
         final fun <get-ratio>(): kotlin/Float // qbittorrent.models/Torrent.ratio.<get-ratio>|<get-ratio>(){}[0]
     final val ratioLimit // qbittorrent.models/Torrent.ratioLimit|{}ratioLimit[0]
         final fun <get-ratioLimit>(): kotlin/Float // qbittorrent.models/Torrent.ratioLimit.<get-ratioLimit>|<get-ratioLimit>(){}[0]
+    final val rootPath // qbittorrent.models/Torrent.rootPath|{}rootPath[0]
+        final fun <get-rootPath>(): kotlin/String // qbittorrent.models/Torrent.rootPath.<get-rootPath>|<get-rootPath>(){}[0]
     final val savePath // qbittorrent.models/Torrent.savePath|{}savePath[0]
         final fun <get-savePath>(): kotlin/String // qbittorrent.models/Torrent.savePath.<get-savePath>|<get-savePath>(){}[0]
     final val seedingTime // qbittorrent.models/Torrent.seedingTime|{}seedingTime[0]
@@ -939,6 +1135,10 @@ final class qbittorrent.models/Torrent { // qbittorrent.models/Torrent|null[0]
         final fun <get-seenCompleted>(): kotlin/Long // qbittorrent.models/Torrent.seenCompleted.<get-seenCompleted>|<get-seenCompleted>(){}[0]
     final val sequentialDownload // qbittorrent.models/Torrent.sequentialDownload|{}sequentialDownload[0]
         final fun <get-sequentialDownload>(): kotlin/Boolean // qbittorrent.models/Torrent.sequentialDownload.<get-sequentialDownload>|<get-sequentialDownload>(){}[0]
+    final val shareLimitAction // qbittorrent.models/Torrent.shareLimitAction|{}shareLimitAction[0]
+        final fun <get-shareLimitAction>(): qbittorrent.models/ShareLimitAction? // qbittorrent.models/Torrent.shareLimitAction.<get-shareLimitAction>|<get-shareLimitAction>(){}[0]
+    final val shareLimitsMode // qbittorrent.models/Torrent.shareLimitsMode|{}shareLimitsMode[0]
+        final fun <get-shareLimitsMode>(): qbittorrent.models/ShareLimitsMode? // qbittorrent.models/Torrent.shareLimitsMode.<get-shareLimitsMode>|<get-shareLimitsMode>(){}[0]
     final val size // qbittorrent.models/Torrent.size|{}size[0]
         final fun <get-size>(): kotlin/Long // qbittorrent.models/Torrent.size.<get-size>|<get-size>(){}[0]
     final val state // qbittorrent.models/Torrent.state|{}state[0]
@@ -1380,6 +1580,18 @@ final object qbittorrent.models.serialization/ScanDirSerializer : kotlinx.serial
 
     final fun deserialize(kotlinx.serialization.encoding/Decoder): kotlin.collections/List<qbittorrent.models.preferences/ScanDir> // qbittorrent.models.serialization/ScanDirSerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
     final fun serialize(kotlinx.serialization.encoding/Encoder, kotlin.collections/List<qbittorrent.models.preferences/ScanDir>) // qbittorrent.models.serialization/ScanDirSerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;kotlin.collections.List<qbittorrent.models.preferences.ScanDir>){}[0]
+}
+
+final object qbittorrent.models/ShareLimits { // qbittorrent.models/ShareLimits|null[0]
+    final const val GLOBAL_RATIO_LIMIT // qbittorrent.models/ShareLimits.GLOBAL_RATIO_LIMIT|{}GLOBAL_RATIO_LIMIT[0]
+        final fun <get-GLOBAL_RATIO_LIMIT>(): kotlin/Float // qbittorrent.models/ShareLimits.GLOBAL_RATIO_LIMIT.<get-GLOBAL_RATIO_LIMIT>|<get-GLOBAL_RATIO_LIMIT>(){}[0]
+    final const val NO_RATIO_LIMIT // qbittorrent.models/ShareLimits.NO_RATIO_LIMIT|{}NO_RATIO_LIMIT[0]
+        final fun <get-NO_RATIO_LIMIT>(): kotlin/Float // qbittorrent.models/ShareLimits.NO_RATIO_LIMIT.<get-NO_RATIO_LIMIT>|<get-NO_RATIO_LIMIT>(){}[0]
+
+    final val GLOBAL_TIME_LIMIT // qbittorrent.models/ShareLimits.GLOBAL_TIME_LIMIT|{}GLOBAL_TIME_LIMIT[0]
+        final fun <get-GLOBAL_TIME_LIMIT>(): kotlin.time/Duration // qbittorrent.models/ShareLimits.GLOBAL_TIME_LIMIT.<get-GLOBAL_TIME_LIMIT>|<get-GLOBAL_TIME_LIMIT>(){}[0]
+    final val NO_TIME_LIMIT // qbittorrent.models/ShareLimits.NO_TIME_LIMIT|{}NO_TIME_LIMIT[0]
+        final fun <get-NO_TIME_LIMIT>(): kotlin.time/Duration // qbittorrent.models/ShareLimits.NO_TIME_LIMIT.<get-NO_TIME_LIMIT>|<get-NO_TIME_LIMIT>(){}[0]
 }
 
 final val qbittorrent.models/serialName // qbittorrent.models/serialName|@kotlin.reflect.KProperty1<qbittorrent.models.Torrent,*>{}serialName[0]

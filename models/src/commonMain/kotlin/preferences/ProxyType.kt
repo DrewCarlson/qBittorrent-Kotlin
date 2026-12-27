@@ -10,4 +10,7 @@ enum class ProxyType {
     HTTP,
     SOCKS5,
     SOCKS4,
+
+    /** A value this version of the library doesn't know, it can't be set */
+    UNKNOWN,
 }

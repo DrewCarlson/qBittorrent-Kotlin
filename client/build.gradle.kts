@@ -66,6 +66,7 @@ kotlin {
         val commonTest by getting {
             dependencies {
                 implementation(libs.ktor.client.logging)
+                implementation(libs.ktor.client.mock)
                 implementation(libs.coroutines.test)
                 implementation(libs.coroutines.turbine)
                 implementation(kotlin("test-common"))
@@ -109,5 +110,13 @@ kotlin {
                 implementation(libs.ktor.client.curl)
             }
         }
+    }
+}
+
+// QBittorrentClientTests need a qBittorrent server at localhost:9090, enable them with -PserverTests=true
+val serverTests = providers.gradleProperty("serverTests").map(String::toBoolean).getOrElse(false)
+tasks.withType<AbstractTestTask>().configureEach {
+    if (!serverTests) {
+        filter.excludeTestsMatching("qbittorrent.QBittorrentClientTests.*")
     }
 }

@@ -18,4 +18,13 @@ enum class TrackerStatus(val value: Int) {
 
     /** Tracker has been contacted, but it is not working (or doesn't send proper replies) */
     NOT_WORKING(4),
+
+    /** The tracker answered with an error. Sent since qBittorrent 5.2, older versions send [NOT_WORKING] */
+    TRACKER_ERROR(5),
+
+    /** The tracker can't be reached. Sent since qBittorrent 5.2, older versions send [NOT_WORKING] */
+    UNREACHABLE(6),
+
+    /** A status this version of the library doesn't know */
+    UNKNOWN(Int.MIN_VALUE),
 }
