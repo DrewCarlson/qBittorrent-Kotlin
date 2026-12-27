@@ -10,7 +10,7 @@ class LogEntry(
     val id: Int,
     /** Text of the message */
     val message: String,
-    /** Milliseconds since epoch */
+    /** Time (Unix Epoch) of the message */
     val timestamp: Long,
     /**
      * Type of the message

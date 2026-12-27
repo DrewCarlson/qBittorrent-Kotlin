@@ -151,7 +151,7 @@ dependencies {
 `./gradlew jvmTest` runs the tests that don't need a server.
 The tests in `QBittorrentClientTests` run against qBittorrent at `http://localhost:9090` with the username `admin` and
 the password `adminadmin`, and need [this file](https://github.com/webtorrent/webtorrent.io/raw/ae9660a25fd387a4b78d65e4205f111cab6e3da9/static/torrents/big-buck-bunny.torrent)
-as `~/bbb.torrent`. They remove that torrent again. Enable them with `./gradlew jvmTest -PserverTests=true`.
+as `~/bbb.torrent`. They remove what they add. Enable them with `./gradlew jvmTest -PserverTests=true`.
 
 ## License
 ```

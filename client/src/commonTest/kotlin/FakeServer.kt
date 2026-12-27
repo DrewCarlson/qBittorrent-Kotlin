@@ -19,6 +19,8 @@ enum class ServerVersion(val api: String, val sessionCookie: String) {
     val isAtLeast52: Boolean get() = this >= V5_2
 }
 
+private const val BAN_MESSAGE = "Your IP address has been banned after too many failed authentication attempts."
+
 class FakeRequest(
     val method: HttpMethod,
     val path: String,
@@ -108,7 +110,7 @@ class FakeServer(
         return when {
             request.method != HttpMethod.Post -> FakeResponse("Method Not Allowed", HttpStatusCode.MethodNotAllowed)
             hadSession && sessionId != null -> success
-            isBanned -> FakeResponse("Your IP address has been banned", HttpStatusCode.Forbidden)
+            isBanned -> FakeResponse(BAN_MESSAGE, HttpStatusCode.Forbidden)
             !isAuthNeeded || (request.params["username"] == username && request.params["password"] == password) -> {
                 // Real IDs are base64 too, which breaks if a client encodes the cookie
                 sessionId = "a+b/c${++sessionCount}=="
@@ -131,11 +133,10 @@ class FakeServer(
             }
         }
         if (request.path == "auth/logout") endSession()
-        val default = if (version.isAtLeast52) FakeResponse("", HttpStatusCode.NoContent) else FakeResponse("")
         val handler = handlers[request.path]
         return when {
             handler != null -> handler(request)
-            requiredParams != null -> default
+            requiredParams != null -> FakeResponse("")
             else -> FakeResponse("Not Found", HttpStatusCode.NotFound)
         }
     }

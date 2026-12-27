@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 class PeerLog(
     val id: Int,
     val ip: String,
+    /** Time (Unix Epoch) of the event */
     val timestamp: Long,
     val blocked: Boolean,
     val reason: String,

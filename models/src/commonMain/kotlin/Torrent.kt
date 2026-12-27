@@ -165,7 +165,10 @@ class Torrent(
     /** Whether one or all share limits have to be reached, null before qBittorrent 5.3 */
     @SerialName("share_limits_mode")
     val shareLimitsMode: ShareLimitsMode? = null,
-    /** Why the torrent is in the [State.ERROR] state. Empty if there's no error or the server doesn't send it. */
+    /**
+     * Why the torrent is in the [State.ERROR] state. Always empty up to qBittorrent 5.3, which only writes the reason
+     * into its log.
+     */
     val error: String = "",
 ) {
     @Serializable
