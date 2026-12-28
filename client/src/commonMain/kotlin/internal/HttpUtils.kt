@@ -23,11 +23,9 @@ internal suspend inline fun <reified T> HttpResponse.bodyOrThrow(): T {
     }
 }
 
-internal suspend inline fun <T> decodeOrThrow(block: () -> T): T {
-    return try {
-        block()
-    } catch (e: Exception) {
-        currentCoroutineContext().ensureActive()
-        throw QBittorrentException(e)
-    }
+internal suspend inline fun <T> decodeOrThrow(block: () -> T): T = try {
+    block()
+} catch (e: Exception) {
+    currentCoroutineContext().ensureActive()
+    throw QBittorrentException(e)
 }

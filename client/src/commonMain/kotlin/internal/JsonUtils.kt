@@ -58,6 +58,4 @@ private fun mergeItems(current: JsonObject?, changes: JsonObject): JsonObject {
     return JsonObject(result)
 }
 
-private fun JsonObject.removedKeys(key: String): Set<String> {
-    return (this["$key$REMOVED_SUFFIX"] as? JsonArray).orEmpty().mapTo(mutableSetOf()) { it.jsonPrimitive.content }
-}
+private fun JsonObject.removedKeys(key: String): Set<String> = (this["$key$REMOVED_SUFFIX"] as? JsonArray).orEmpty().mapTo(mutableSetOf()) { it.jsonPrimitive.content }

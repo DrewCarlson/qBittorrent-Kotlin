@@ -451,7 +451,8 @@ class QBittorrentClientTests {
         assertTrue(client.getVersion().startsWith("v5."))
         assertTrue(client.getBuildInfo().libtorrent.isNotBlank())
         assertTrue(client.getDefaultSavePath().isNotBlank())
-        assertTrue(client.getMainData().serverState.freeSpace > 0)
+        // -1 until the folder for downloads exists
+        assertNotEquals(0L, client.getMainData().serverState.freeSpace)
         client.getGlobalTransferInfo()
         client.getPeerLogs()
         val logs = client.getLogs(normal = false, info = false)
@@ -490,7 +491,11 @@ class QBittorrentClientTests {
     }
 
     private suspend fun deleteTorrents() {
-        testFileHash?.let { runCatching { client.deleteTorrents(listOf(it), deleteFiles = true) } }
-        runCatching { client.deleteTorrents(listOf(TEST_HASH), deleteFiles = true) }
+        listOfNotNull(testFileHash, TEST_HASH).forEach { hash ->
+            try {
+                client.deleteTorrents(listOf(hash), deleteFiles = true)
+            } catch (_: QBittorrentException) {
+            }
+        }
     }
 }

@@ -9,16 +9,13 @@ kotlin {
     jvmToolchain(libs.versions.jvmToolchain.get().toInt())
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
-        optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
     }
 
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     jvm()
-    js(IR) {
+    js {
         browser {
             testTask {
                 useMocha {
@@ -34,7 +31,6 @@ kotlin {
             }
         }
     }
-    macosX64()
     macosArm64()
     mingwX64()
     linuxX64()
@@ -43,17 +39,15 @@ kotlin {
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-    tvosX64()
     tvosArm64()
     tvosSimulatorArm64()
-    watchosArm32()
     watchosArm64()
     watchosSimulatorArm64()
 
     applyDefaultHierarchyTemplate()
 
     sourceSets {
-        val commonMain by getting {
+        commonMain {
             dependencies {
                 api(project(":qbittorrent-models"))
                 implementation(libs.coroutines.core)
@@ -63,49 +57,41 @@ kotlin {
                 implementation(libs.ktor.serialization)
             }
         }
-        val commonTest by getting {
+        commonTest {
             dependencies {
                 implementation(libs.ktor.client.logging)
                 implementation(libs.ktor.client.mock)
                 implementation(libs.coroutines.test)
                 implementation(libs.coroutines.turbine)
-                implementation(kotlin("test-common"))
-                implementation(kotlin("test-annotations-common"))
+                implementation(kotlin("test"))
             }
         }
 
-        val jvmMain by getting {
-            dependencies {
-                implementation(kotlin("stdlib-jdk8"))
-            }
-        }
-        val jvmTest by getting {
+        jvmTest {
             dependencies {
                 implementation(libs.ktor.client.cio)
-                implementation(kotlin("test"))
                 implementation(kotlin("test-junit"))
             }
         }
 
-        val jsTest by getting {
+        jsTest {
             dependencies {
                 implementation(libs.ktor.client.js)
-                implementation(kotlin("test-js"))
             }
         }
 
-        val appleTest by getting {
+        appleTest {
             dependencies {
                 implementation(libs.ktor.client.darwin)
             }
         }
 
-        val mingwTest by getting {
+        mingwTest {
             dependencies {
                 implementation(libs.ktor.client.winhttp)
             }
         }
-        val linuxTest by getting {
+        linuxTest {
             dependencies {
                 implementation(libs.ktor.client.curl)
             }

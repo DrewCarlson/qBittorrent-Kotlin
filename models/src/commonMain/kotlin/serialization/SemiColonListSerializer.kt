@@ -11,9 +11,7 @@ internal object SemiColonListSerializer : KSerializer<List<String>> {
 
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("SemiColonList", PrimitiveKind.STRING)
 
-    override fun deserialize(decoder: Decoder): List<String> {
-        return decoder.decodeString().split(";").filter { it.isNotEmpty() }
-    }
+    override fun deserialize(decoder: Decoder): List<String> = decoder.decodeString().split(";").filter { it.isNotEmpty() }
 
     override fun serialize(encoder: Encoder, value: List<String>) {
         encoder.encodeString(value.joinToString(";"))

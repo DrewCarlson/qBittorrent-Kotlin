@@ -40,29 +40,25 @@ class CodegenSymbolProcessor(
     private var generatedSerializers = false
 
     class Provider : SymbolProcessorProvider {
-        override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor {
-            return CodegenSymbolProcessor(codeGenerator = environment.codeGenerator)
-        }
+        override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor = CodegenSymbolProcessor(codeGenerator = environment.codeGenerator)
     }
 
-    override fun process(resolver: Resolver): List<KSAnnotated> {
-        return if (generatedSerializers) {
-            resolver.getSymbolsWithAnnotation(PROPERTY_SERIALIZER_MAPPER_ANNOTATION)
-                .filterIsInstance<KSClassDeclaration>()
-                .forEach(::generateSerializerMappers)
-            emptyList()
-        } else {
-            generatedSerializers = true
-            resolver.getSymbolsWithAnnotation(SERIAL_NAME_MAPPER_ANNOTATION)
-                .filterIsInstance<KSClassDeclaration>()
-                .forEach(::generateSerialNameMappers)
+    override fun process(resolver: Resolver): List<KSAnnotated> = if (generatedSerializers) {
+        resolver.getSymbolsWithAnnotation(PROPERTY_SERIALIZER_MAPPER_ANNOTATION)
+            .filterIsInstance<KSClassDeclaration>()
+            .forEach(::generateSerializerMappers)
+        emptyList()
+    } else {
+        generatedSerializers = true
+        resolver.getSymbolsWithAnnotation(SERIAL_NAME_MAPPER_ANNOTATION)
+            .filterIsInstance<KSClassDeclaration>()
+            .forEach(::generateSerialNameMappers)
 
-            resolver.getSymbolsWithAnnotation(ENUM_AS_INT_SERIALIZER_ANNOTATION)
-                .filterIsInstance<KSClassDeclaration>()
-                .forEach(::generateEnumAsIntSerializer)
+        resolver.getSymbolsWithAnnotation(ENUM_AS_INT_SERIALIZER_ANNOTATION)
+            .filterIsInstance<KSClassDeclaration>()
+            .forEach(::generateEnumAsIntSerializer)
 
-            resolver.getSymbolsWithAnnotation(PROPERTY_SERIALIZER_MAPPER_ANNOTATION).toList()
-        }
+        resolver.getSymbolsWithAnnotation(PROPERTY_SERIALIZER_MAPPER_ANNOTATION).toList()
     }
 
     private fun generateEnumAsIntSerializer(classDeclaration: KSClassDeclaration) {

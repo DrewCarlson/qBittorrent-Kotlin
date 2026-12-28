@@ -1,6 +1,6 @@
 {
   "dependencyDashboard": false,
   "extends": [
-    "config:base"
+    "config:recommended"
   ]
 }

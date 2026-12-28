@@ -6,6 +6,7 @@ import platform.windows.FOLDERID_Profile
 import platform.windows.PWSTRVar
 import platform.windows.SHGetKnownFolderPath
 
+@OptIn(ExperimentalForeignApi::class)
 internal actual object FilePathResolver {
     actual fun resolve(filePath: String): String {
         return if (filePath.startsWith("%USERPROFILE%", true)) {

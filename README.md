@@ -117,7 +117,7 @@ client.setPreferences {
 repositories {
   mavenCentral()
   // (Optional) For Snapshots:
-  maven(url = "https://s01.oss.sonatype.org/content/repositories/snapshots/")
+  maven(url = "https://central.sonatype.com/repository/maven-snapshots/")
 }
 
 dependencies {

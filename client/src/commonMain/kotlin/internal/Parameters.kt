@@ -14,9 +14,7 @@ internal val TorrentFilter.serverName: String
         else -> name.lowercase()
     }
 
-internal fun Float.toRatioLimit(): Float {
-    return if (this == Float.POSITIVE_INFINITY) ShareLimits.NO_RATIO_LIMIT else this
-}
+internal fun Float.toRatioLimit(): Float = if (this == Float.POSITIVE_INFINITY) ShareLimits.NO_RATIO_LIMIT else this
 
 /**
  * The API wants whole minutes and has negative numbers for no limit and the global limit.

@@ -78,19 +78,20 @@ internal val json = Json {
  *
  * qBittorrent bans an address after a few failed logins. When it refuses the username and password,
  * requests are sent without logging in again until [login] is called.
- *
- * @param baseUrl The base URL of qBittorrent, ex. http://localhost:8080
- * @param username The qBittorrent username, default: admin
- * @param password The qBittorrent password, default: adminadmin
- * @param syncInterval The sync endpoint polling rate when subscribed to a [Flow], defaults to 5 seconds.
- * @param httpClient Custom HTTPClient, useful when a default client engine is not used
- * @param dispatcher Coroutine dispatcher for flow API processing, defaults to [Dispatchers.Default].
  */
 class QBittorrentClient private constructor(
     private val config: Config,
     httpClient: HttpClient,
     private val dispatcher: CoroutineDispatcher,
 ) : AutoCloseable {
+    /**
+     * @param baseUrl The base URL of qBittorrent, ex. http://localhost:8080
+     * @param username The qBittorrent username, default: admin
+     * @param password The qBittorrent password, default: adminadmin
+     * @param syncInterval The sync endpoint polling rate when subscribed to a [Flow], defaults to 5 seconds.
+     * @param httpClient Custom HTTPClient, useful when a default client engine is not used
+     * @param dispatcher Coroutine dispatcher for flow API processing, defaults to [Dispatchers.Default].
+     */
     constructor(
         baseUrl: String,
         username: String = "admin",
@@ -160,14 +161,10 @@ class QBittorrentClient private constructor(
             peerDataSyncMapAtomic.value = value
         }
 
-    private fun getPeersSync(hash: String): TorrentPeersSync? {
-        return peerDataSyncMap[hash.lowercase()]
-    }
+    private fun getPeersSync(hash: String): TorrentPeersSync? = peerDataSyncMap[hash.lowercase()]
 
-    private fun createPeersSync(hash: String): TorrentPeersSync {
-        return TorrentPeersSync(hash.lowercase(), http, config, syncScope).also { peersSync ->
-            peerDataSyncMap = peerDataSyncMap + (hash.lowercase() to peersSync)
-        }
+    private fun createPeersSync(hash: String): TorrentPeersSync = TorrentPeersSync(hash.lowercase(), http, config, syncScope).also { peersSync ->
+        peerDataSyncMap = peerDataSyncMap + (hash.lowercase() to peersSync)
     }
 
     private fun removePeersSync(hash: String) {
@@ -221,7 +218,7 @@ class QBittorrentClient private constructor(
     /**
      * Returns true when [observeMainData] or [observeTorrent] have at least
      * one subscriber, meaning the syncing endpoint is being polled
-     * at [syncInterval].
+     * at the `syncInterval` of the client.
      */
     val isSyncing: Boolean
         get() = mainDataSync.isSyncing()
@@ -233,17 +230,15 @@ class QBittorrentClient private constructor(
     suspend fun getMainData(): MainData = mainDataSync.fetchAll()
 
     /**
-     * Emits the next [MainData] every [syncInterval] while subscribed. When there was a subscriber
+     * Emits the next [MainData] every `syncInterval` while subscribed. When there was a subscriber
      * before, the first one is the last that was received then. Use [getMainData] to get it once.
      *
      * NOTE: The underlying logic and network requests will be started
      * only once, no matter how many times you invoke [observeMainData].
      */
-    fun observeMainData(): Flow<MainData> {
-        return mainDataSync.observeData().transform { (mainData, error) ->
-            error?.let { throw it }
-            mainData?.let { emit(it) }
-        }
+    fun observeMainData(): Flow<MainData> = mainDataSync.observeData().transform { (mainData, error) ->
+        error?.let { throw it }
+        mainData?.let { emit(it) }
     }
 
     /**
@@ -254,14 +249,12 @@ class QBittorrentClient private constructor(
      * @param hash The info hash of the torrent to observe.
      * @param waitIfMissing When true, wait for the [hash] if it does not exist
      */
-    fun observeTorrent(hash: String, waitIfMissing: Boolean = false): Flow<Torrent> {
-        return if (waitIfMissing) {
-            observeMainData().takeWhile { mainData -> !mainData.torrentsRemoved.contains(hash) }
-        } else {
-            observeMainData().takeWhile { mainData -> mainData.torrents.contains(hash) }
-        }.mapNotNull { mainData -> mainData.torrents[hash] }
-            .distinctUntilChanged()
-    }
+    fun observeTorrent(hash: String, waitIfMissing: Boolean = false): Flow<Torrent> = if (waitIfMissing) {
+        observeMainData().takeWhile { mainData -> !mainData.torrentsRemoved.contains(hash) }
+    } else {
+        observeMainData().takeWhile { mainData -> mainData.torrents.contains(hash) }
+    }.mapNotNull { mainData -> mainData.torrents[hash] }
+        .distinctUntilChanged()
 
     /**
      * Emits the latest [TorrentPeers] data for the [hash].
@@ -389,51 +382,43 @@ class QBittorrentClient private constructor(
         offset: Int = 0,
         tag: String? = null,
         hashes: List<String> = emptyList()
-    ): List<Torrent> {
-        return http.get("${config.baseUrl}/api/v2/torrents/info") {
-            parameter("filter", filter.serverName)
-            parameter("reverse", reverse)
-            parameter("limit", limit)
-            parameter("offset", offset)
-            if (hashes.isNotEmpty()) {
-                parameter("hashes", hashes.joinToString("|"))
-            }
-            if (category != null) {
-                parameter("category", category)
-            }
-            if (sort.isNotBlank()) {
-                parameter("sort", sort)
-            }
-            if (tag != null) {
-                parameter("tag", tag)
-            }
-        }.bodyOrThrow()
-    }
+    ): List<Torrent> = http.get("${config.baseUrl}/api/v2/torrents/info") {
+        parameter("filter", filter.serverName)
+        parameter("reverse", reverse)
+        parameter("limit", limit)
+        parameter("offset", offset)
+        if (hashes.isNotEmpty()) {
+            parameter("hashes", hashes.joinToString("|"))
+        }
+        if (category != null) {
+            parameter("category", category)
+        }
+        if (sort.isNotBlank()) {
+            parameter("sort", sort)
+        }
+        if (tag != null) {
+            parameter("tag", tag)
+        }
+    }.bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getTorrentProperties(hash: String): TorrentProperties {
-        return http.get("${config.baseUrl}/api/v2/torrents/properties") {
-            parameter("hash", hash)
-        }.bodyOrThrow()
-    }
+    suspend fun getTorrentProperties(hash: String): TorrentProperties = http.get("${config.baseUrl}/api/v2/torrents/properties") {
+        parameter("hash", hash)
+    }.bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getGlobalTransferInfo(): GlobalTransferInfo {
-        return http.get("${config.baseUrl}/api/v2/transfer/info").bodyOrThrow()
-    }
+    suspend fun getGlobalTransferInfo(): GlobalTransferInfo = http.get("${config.baseUrl}/api/v2/transfer/info").bodyOrThrow()
 
     /**
      * Get the [TorrentFile]s for [hash] or an empty list if not yet not available.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getTorrentFiles(hash: String, indexes: List<Int> = emptyList()): List<TorrentFile> {
-        return http.get("${config.baseUrl}/api/v2/torrents/files") {
-            parameter("hash", hash)
-            if (indexes.isNotEmpty()) {
-                parameter("indexes", indexes.joinToString("|"))
-            }
-        }.bodyOrThrow()
-    }
+    suspend fun getTorrentFiles(hash: String, indexes: List<Int> = emptyList()): List<TorrentFile> = http.get("${config.baseUrl}/api/v2/torrents/files") {
+        parameter("hash", hash)
+        if (indexes.isNotEmpty()) {
+            parameter("indexes", indexes.joinToString("|"))
+        }
+    }.bodyOrThrow()
 
     /**
      * Get piece states for the torrent at [hash].
@@ -452,11 +437,9 @@ class QBittorrentClient private constructor(
      * Get piece hashes for the torrent at [hash].
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getPieceHashes(hash: String): List<String> {
-        return http.get("${config.baseUrl}/api/v2/torrents/pieceHashes") {
-            parameter("hash", hash)
-        }.bodyOrThrow()
-    }
+    suspend fun getPieceHashes(hash: String): List<String> = http.get("${config.baseUrl}/api/v2/torrents/pieceHashes") {
+        parameter("hash", hash)
+    }.bodyOrThrow()
 
     /**
      * Stop one or more torrents
@@ -543,18 +526,15 @@ class QBittorrentClient private constructor(
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getWebseeds(hash: String): List<Webseed> {
-        return http.get("${config.baseUrl}/api/v2/torrents/webseeds") {
-            parameter("hash", hash)
-        }.bodyOrThrow()
-    }
+    suspend fun getWebseeds(hash: String): List<Webseed> = http.get("${config.baseUrl}/api/v2/torrents/webseeds") {
+        parameter("hash", hash)
+    }.bodyOrThrow()
 
     /**
      * Get the qBittorrent application preferences.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getPreferences(): QBittorrentPrefs =
-        http.get("${config.baseUrl}/api/v2/app/preferences").bodyOrThrow()
+    suspend fun getPreferences(): QBittorrentPrefs = http.get("${config.baseUrl}/api/v2/app/preferences").bodyOrThrow()
 
     /**
      * Set one or more qBittorrent application preferences.
@@ -596,10 +576,9 @@ class QBittorrentClient private constructor(
      * @param lastKnownId Exclude messages with "message id" <= last_known_id (default: -1)
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getPeerLogs(lastKnownId: Int = -1): List<PeerLog> =
-        http.get("${config.baseUrl}/api/v2/log/peers") {
-            parameter("last_known_id", lastKnownId)
-        }.bodyOrThrow()
+    suspend fun getPeerLogs(lastKnownId: Int = -1): List<PeerLog> = http.get("${config.baseUrl}/api/v2/log/peers") {
+        parameter("last_known_id", lastKnownId)
+    }.bodyOrThrow()
 
     /**
      * @param normal Include normal messages (default: true)
@@ -615,14 +594,13 @@ class QBittorrentClient private constructor(
         warning: Boolean = true,
         critical: Boolean = true,
         lastKnownId: Int = -1
-    ): List<LogEntry> =
-        http.get("${config.baseUrl}/api/v2/log/main") {
-            parameter("normal", normal)
-            parameter("info", info)
-            parameter("warning", warning)
-            parameter("critical", critical)
-            parameter("last_known_id", lastKnownId)
-        }.bodyOrThrow()
+    ): List<LogEntry> = http.get("${config.baseUrl}/api/v2/log/main") {
+        parameter("normal", normal)
+        parameter("info", info)
+        parameter("warning", warning)
+        parameter("critical", critical)
+        parameter("last_known_id", lastKnownId)
+    }.bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun editTrackers(hash: String, originalUrl: String, newUrl: String) {
@@ -723,14 +701,12 @@ class QBittorrentClient private constructor(
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getTorrentDownloadLimit(hashes: List<String> = allList): Map<String, Long> {
-        return http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/downloadLimit",
-            formParameters = Parameters.build {
-                append("hashes", hashes.joinToString("|"))
-            }
-        ).bodyOrThrow()
-    }
+    suspend fun getTorrentDownloadLimit(hashes: List<String> = allList): Map<String, Long> = http.submitForm(
+        "${config.baseUrl}/api/v2/torrents/downloadLimit",
+        formParameters = Parameters.build {
+            append("hashes", hashes.joinToString("|"))
+        }
+    ).bodyOrThrow()
 
     /**
      * @param limit The limit in bytes/second, 0 for no limit.
@@ -790,14 +766,12 @@ class QBittorrentClient private constructor(
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getTorrentUploadLimit(hashes: List<String> = allList): Map<String, Long> {
-        return http.submitForm(
-            "${config.baseUrl}/api/v2/torrents/uploadLimit",
-            formParameters = Parameters.build {
-                append("hashes", hashes.joinToString("|"))
-            }
-        ).bodyOrThrow()
-    }
+    suspend fun getTorrentUploadLimit(hashes: List<String> = allList): Map<String, Long> = http.submitForm(
+        "${config.baseUrl}/api/v2/torrents/uploadLimit",
+        formParameters = Parameters.build {
+            append("hashes", hashes.joinToString("|"))
+        }
+    ).bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun setTorrentUploadLimit(hashes: List<String> = allList, limit: Long) {
@@ -844,12 +818,10 @@ class QBittorrentClient private constructor(
     }
 
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getCategories(): List<Category> {
-        return http.get("${config.baseUrl}/api/v2/torrents/categories")
-            .bodyOrThrow<Map<String, Category>>()
-            .values
-            .toList()
-    }
+    suspend fun getCategories(): List<Category> = http.get("${config.baseUrl}/api/v2/torrents/categories")
+        .bodyOrThrow<Map<String, Category>>()
+        .values
+        .toList()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun createCategory(name: String, savePath: String) {
@@ -1035,9 +1007,7 @@ class QBittorrentClient private constructor(
         DeprecationLevel.ERROR,
     )
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun renameFolder(hash: String, id: Int, newName: String) {
-        throw QBittorrentException(UnsupportedOperationException("Can't rename folder $id to $newName without its path"))
-    }
+    suspend fun renameFolder(hash: String, id: Int, newName: String): Unit = throw QBittorrentException(UnsupportedOperationException("Can't rename folder $id to $newName without its path"))
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun addPeers(hashes: List<String>, peers: List<String>) {
@@ -1062,9 +1032,7 @@ class QBittorrentClient private constructor(
 
     /** The response is 1 if alternative speed limits are enabled, 0 otherwise. */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getSpeedLimitsMode(): Int {
-        return http.get("${config.baseUrl}/api/v2/transfer/speedLimitsMode").bodyOrThrow()
-    }
+    suspend fun getSpeedLimitsMode(): Int = http.get("${config.baseUrl}/api/v2/transfer/speedLimitsMode").bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun toggleSpeedLimitsMode() {
@@ -1076,9 +1044,7 @@ class QBittorrentClient private constructor(
      * this value will be zero if no limit is applied.
      * */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getGlobalDownloadLimit(): Int {
-        return http.get("${config.baseUrl}/api/v2/transfer/downloadLimit").bodyOrThrow()
-    }
+    suspend fun getGlobalDownloadLimit(): Int = http.get("${config.baseUrl}/api/v2/transfer/downloadLimit").bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun setGlobalDownloadLimit(limit: Int) {
@@ -1095,9 +1061,7 @@ class QBittorrentClient private constructor(
      * this value will be zero if no limit is applied.
      */
     @Throws(QBittorrentException::class, CancellationException::class)
-    suspend fun getGlobalUploadLimit(): Int {
-        return http.get("${config.baseUrl}/api/v2/transfer/uploadLimit").bodyOrThrow()
-    }
+    suspend fun getGlobalUploadLimit(): Int = http.get("${config.baseUrl}/api/v2/transfer/uploadLimit").bodyOrThrow()
 
     @Throws(QBittorrentException::class, CancellationException::class)
     suspend fun setGlobalUploadLimit(limit: Int) {

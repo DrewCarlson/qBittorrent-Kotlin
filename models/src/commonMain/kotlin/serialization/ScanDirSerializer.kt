@@ -26,17 +26,17 @@ object ScanDirSerializer : KSerializer<List<ScanDir>> {
         mapSerializer.serialize(encoder, map)
     }
 
-    override fun deserialize(decoder: Decoder): List<ScanDir> {
-        return mapSerializer.deserialize(decoder).map { (key, value) ->
-            when (value) {
-                is Int -> when (value) {
-                    0 -> ScanDir.MonitoredFolder(key)
-                    1 -> ScanDir.DefaultSavePath(key)
-                    else -> throw SerializationException("Unknown value for ScanDir: $value")
-                }
-                is String -> ScanDir.CustomSavePath(key, value)
+    override fun deserialize(decoder: Decoder): List<ScanDir> = mapSerializer.deserialize(decoder).map { (key, value) ->
+        when (value) {
+            is Int -> when (value) {
+                0 -> ScanDir.MonitoredFolder(key)
+                1 -> ScanDir.DefaultSavePath(key)
                 else -> throw SerializationException("Unknown value for ScanDir: $value")
             }
+
+            is String -> ScanDir.CustomSavePath(key, value)
+
+            else -> throw SerializationException("Unknown value for ScanDir: $value")
         }
     }
 }
@@ -52,10 +52,8 @@ private class AnyScanDirSerializer : KSerializer<Any> {
         }
     }
 
-    override fun deserialize(decoder: Decoder): Any {
-        return when (val input = decoder.decodeString()) {
-            "0", "1" -> input.toInt()
-            else -> input
-        }
+    override fun deserialize(decoder: Decoder): Any = when (val input = decoder.decodeString()) {
+        "0", "1" -> input.toInt()
+        else -> input
     }
 }

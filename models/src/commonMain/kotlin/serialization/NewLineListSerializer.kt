@@ -12,9 +12,7 @@ internal object NewLineListSerializer : KSerializer<List<String>> {
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("NewlineList", PrimitiveKind.STRING)
 
-    override fun deserialize(decoder: Decoder): List<String> {
-        return decoder.decodeString().lines().filter { it.isNotEmpty() }
-    }
+    override fun deserialize(decoder: Decoder): List<String> = decoder.decodeString().lines().filter { it.isNotEmpty() }
 
     override fun serialize(encoder: Encoder, value: List<String>) {
         encoder.encodeString(value.joinToString("\n"))

@@ -14,9 +14,7 @@ internal object ClampedIntSerializer : KSerializer<Int> {
 
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("ClampedInt", PrimitiveKind.INT)
 
-    override fun deserialize(decoder: Decoder): Int {
-        return decoder.decodeLong().coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
-    }
+    override fun deserialize(decoder: Decoder): Int = decoder.decodeLong().coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
 
     override fun serialize(encoder: Encoder, value: Int) {
         encoder.encodeInt(value)

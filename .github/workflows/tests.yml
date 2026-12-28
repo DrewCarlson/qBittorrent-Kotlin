@@ -16,13 +16,13 @@ jobs:
     outputs:
       any: ${{ steps.check.outputs.any_changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: 'recursive'
           fetch-depth: 0
       - name: Get changed files
         id: check
-        uses: tj-actions/changed-files@v45
+        uses: tj-actions/changed-files@v47
         with:
           files: |
             .github/workflows/tests.yml
@@ -106,16 +106,16 @@ jobs:
           Start-Process "C:\Program Files\qBittorrent\qbittorrent.exe" -WindowStyle Hidden
           Get-Content "$env:APPDATA\qBittorrent\qBittorrent.ini"
 
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
           java-version: 17
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Cache Build files
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.konan
@@ -145,7 +145,7 @@ jobs:
         run: ./gradlew mingwX64Test -PserverTests=true
 
       - name: Publish Test Reports
-        uses: mikepenz/action-junit-report@v4
+        uses: mikepenz/action-junit-report@v6
         if: always()
         with:
           check_name: JUnit Test Report (${{ matrix.os }})
@@ -153,7 +153,7 @@ jobs:
           report_paths: '**/build/test-results/**/TEST-*.xml'
 
       - name: Archive test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-reports-${{ matrix.os }}
@@ -169,12 +169,12 @@ jobs:
     needs: [ file-changes ]
     if: needs.file-changes.outputs.any == 'true'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Start qBittorrent
         run: |
@@ -205,7 +205,7 @@ jobs:
         run: docker logs qbittorrent
 
       - name: Archive test reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-reports-qbittorrent-${{ matrix.version }}

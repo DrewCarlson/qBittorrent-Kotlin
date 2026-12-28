@@ -12,12 +12,10 @@ internal class FlakyIntSerializer : KSerializer<Int> {
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("FlakyInt", PrimitiveKind.INT)
 
-    override fun deserialize(decoder: Decoder): Int {
-        return try {
-            decoder.decodeInt()
-        } catch (e: SerializationException) {
-            decoder.decodeString().toIntOrNull() ?: -1
-        }
+    override fun deserialize(decoder: Decoder): Int = try {
+        decoder.decodeInt()
+    } catch (e: SerializationException) {
+        decoder.decodeString().toIntOrNull() ?: -1
     }
 
     override fun serialize(encoder: Encoder, value: Int) {

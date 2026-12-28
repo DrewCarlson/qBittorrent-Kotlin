@@ -49,9 +49,7 @@ internal abstract class DataSync<T>(
         }
     }
 
-    fun isSyncing(): Boolean {
-        return isSyncingState.value
-    }
+    fun isSyncing(): Boolean = isSyncingState.value
 
     fun observeData(): Flow<DataStatePair<T>> = flow {
         // An error from before was meant for earlier subscribers, the next request may succeed
@@ -91,11 +89,9 @@ internal abstract class DataSync<T>(
         }
     }
 
-    private suspend fun fetchData(rid: Long): HttpResponse {
-        return http.get("${config.baseUrl}/${endpointUrl.trimStart('/')}") {
-            parameter("rid", rid)
-            configureRequest()
-        }
+    private suspend fun fetchData(rid: Long): HttpResponse = http.get("${config.baseUrl}/${endpointUrl.trimStart('/')}") {
+        parameter("rid", rid)
+        configureRequest()
     }
 
     private fun applyUpdate(update: JsonObject): T {

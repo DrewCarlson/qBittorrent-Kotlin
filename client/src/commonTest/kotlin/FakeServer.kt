@@ -109,14 +109,19 @@ class FakeServer(
         val success = if (version.isAtLeast52) FakeResponse("", HttpStatusCode.NoContent) else FakeResponse("Ok.")
         return when {
             request.method != HttpMethod.Post -> FakeResponse("Method Not Allowed", HttpStatusCode.MethodNotAllowed)
+
             hadSession && sessionId != null -> success
+
             isBanned -> FakeResponse(BAN_MESSAGE, HttpStatusCode.Forbidden)
+
             !isAuthNeeded || (request.params["username"] == username && request.params["password"] == password) -> {
                 // Real IDs are base64 too, which breaks if a client encodes the cookie
                 sessionId = "a+b/c${++sessionCount}=="
                 success
             }
+
             version.isAtLeast52 -> FakeResponse("Unauthorized", HttpStatusCode.Unauthorized)
+
             else -> FakeResponse("Fails.")
         }
     }
@@ -146,6 +151,7 @@ private suspend fun HttpRequestData.toFakeRequest(): FakeRequest {
     var files = emptyMap<String, String>()
     val params = when (val content = body) {
         is FormDataContent -> content.formData.entries().associate { it.key to it.value.last() }
+
         is MultiPartFormDataContent -> {
             val parts = content.toByteArray().decodeToString().split("--${content.boundary}").mapNotNull { part ->
                 val name = Regex("name=\"?([^\";\r\n]+)").find(part)?.groupValues?.get(1) ?: return@mapNotNull null
@@ -155,6 +161,7 @@ private suspend fun HttpRequestData.toFakeRequest(): FakeRequest {
             files = parts.filter { it.second != null }.associate { it.second!! to content(it.third) }
             parts.filter { it.second == null }.associate { it.first to content(it.third) }
         }
+
         else -> url.parameters.entries().associate { it.key to it.value.last() }
     }
     return FakeRequest(method, url.encodedPath.substringAfter("/api/v2/"), headers, params, files)

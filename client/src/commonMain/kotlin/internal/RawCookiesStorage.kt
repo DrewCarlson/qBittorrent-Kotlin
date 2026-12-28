@@ -12,9 +12,7 @@ internal class RawCookiesStorage(
     private val cookiesStorage: CookiesStorage
 ) : CookiesStorage by cookiesStorage {
 
-    override suspend fun get(requestUrl: Url): List<Cookie> {
-        return cookiesStorage.get(requestUrl).map { cookie ->
-            cookie.copy(encoding = CookieEncoding.RAW)
-        }
+    override suspend fun get(requestUrl: Url): List<Cookie> = cookiesStorage.get(requestUrl).map { cookie ->
+        cookie.copy(encoding = CookieEncoding.RAW)
     }
 }

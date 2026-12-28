@@ -23,7 +23,5 @@ class QBittorrentPrefsBuilder {
         set(this, value)
     }
 
-    fun build(): JsonObject {
-        return Json.encodeToJsonElement(prefs) as JsonObject
-    }
+    fun build(): JsonObject = Json.encodeToJsonElement(prefs) as JsonObject
 }

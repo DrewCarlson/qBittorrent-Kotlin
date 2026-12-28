@@ -1,3 +1,4 @@
+import com.google.devtools.ksp.gradle.KspAATask
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
@@ -15,17 +16,14 @@ dependencies {
 
 kotlin {
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     jvmToolchain(libs.versions.jvmToolchain.get().toInt())
     jvm()
-    js(IR) {
+    js {
         browser()
         nodejs()
     }
-    macosX64()
     macosArm64()
     mingwX64()
     linuxX64()
@@ -34,17 +32,15 @@ kotlin {
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-    tvosX64()
     tvosArm64()
     tvosSimulatorArm64()
-    watchosArm32()
     watchosArm64()
     watchosSimulatorArm64()
 
     applyDefaultHierarchyTemplate()
 
     sourceSets {
-        val commonMain by getting {
+        commonMain {
             kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
             dependencies {
                 implementation(libs.serialization.core)
@@ -52,42 +48,26 @@ kotlin {
             }
         }
 
-        val commonTest by getting {
-            dependencies {
-                implementation(kotlin("test-common"))
-                implementation(kotlin("test-annotations-common"))
-            }
-        }
-
-        val jvmMain by getting {
-            dependencies {
-                implementation(kotlin("stdlib-jdk8"))
-            }
-        }
-
-        val jvmTest by getting {
+        commonTest {
             dependencies {
                 implementation(kotlin("test"))
+            }
+        }
+
+        jvmTest {
+            dependencies {
                 implementation(kotlin("test-junit"))
             }
         }
-
-        val jsTest by getting {
-            dependencies {
-                implementation(kotlin("test-js"))
-            }
-        }
     }
 }
 
-tasks.withType<KotlinCompilationTask<*>>().all {
-    if (name != "kspCommonMainKotlinMetadata") {
-        dependsOn("kspCommonMainKotlinMetadata")
-    }
+// The generated code is part of the common sources, so everything that reads them has to wait for it
+val generateCommonCode = "kspCommonMainKotlinMetadata"
+tasks.withType<KotlinCompilationTask<*>>().configureEach { dependsOn(generateCommonCode) }
+tasks.withType<KspAATask>().configureEach {
+    if (name != generateCommonCode) dependsOn(generateCommonCode)
 }
-
-tasks.withType<AbstractArchiveTask>().all {
-    if (name.endsWith("SourcesJar", ignoreCase = true)) {
-        dependsOn("kspCommonMainKotlinMetadata")
-    }
+tasks.withType<AbstractArchiveTask>().configureEach {
+    if (name.endsWith("SourcesJar", ignoreCase = true)) dependsOn(generateCommonCode)
 }

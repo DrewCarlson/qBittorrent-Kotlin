@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0
 
 Supports qBittorrent 5.0 to 5.3.
 
@@ -41,3 +41,9 @@ Supports qBittorrent 5.0 to 5.3.
 ### Deprecated
 - `pauseTorrents` and `resumeTorrents`, `AddTorrentBody.paused` and `rootFolder`, `TorrentFilter.PAUSED` and `RESUMED`,
   `renameFile` and `renameFolder` with an ID, `setTorrentDownloadLimit` without a limit
+
+### Removed
+- The targets `macosX64`, `tvosX64` and `watchosArm32`, which Kotlin 2.5 can't compile anymore
+
+### Dependencies
+- Kotlin 2.5.0, Ktor 3.6.3, kotlinx.serialization 1.13.0 and kotlinx.coroutines 1.11.0

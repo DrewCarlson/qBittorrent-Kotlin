@@ -14,8 +14,6 @@ kotlin {
 dependencies {
     implementation(libs.ksp)
     implementation(libs.serialization.core)
-    implementation(libs.compileTesting)
-    implementation(libs.compileTesting.ksp)
     implementation(libs.kotlinpoet)
     implementation(libs.kotlinpoet.ksp)
     testImplementation(kotlin("test"))

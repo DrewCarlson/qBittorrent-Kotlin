@@ -14,7 +14,6 @@ kotlin {
     }
 
     mingwX64("windows")
-    macosX64()
     macosArm64()
 
     applyDefaultHierarchyTemplate()

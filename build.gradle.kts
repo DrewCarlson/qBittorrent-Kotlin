@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.poko) apply false
     alias(libs.plugins.dokka)
     alias(libs.plugins.spotless)
-    alias(libs.plugins.mavenPublish)
+    alias(libs.plugins.mavenPublish) apply false
 }
 
 
@@ -19,7 +19,7 @@ allprojects {
     }
 
     plugins.withType<NodeJsRootPlugin> {
-        the<YarnRootExtension>().lockFileDirectory = rootDir.resolve("gradle/kotlin-js-store")
+        the<YarnRootExtension>().lockFileDirectoryProperty = rootDir.resolve("gradle/kotlin-js-store")
     }
 }
 
@@ -29,10 +29,12 @@ subprojects {
         kotlin {
             target("**/**.kt")
             ktlint(libs.versions.ktlint.get())
-                .setUseExperimental(true)
                 .editorConfigOverride(mapOf(
-                    "enabled_rules" to "",
-                    "disabled_rules" to "no-wildcard-imports,no-unused-imports,trailing-comma"
+                    "ktlint_code_style" to "intellij_idea",
+                    "ktlint_standard_no-wildcard-imports" to "disabled",
+                    "ktlint_standard_filename" to "disabled",
+                    "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+                    "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                 ))
         }
     }
